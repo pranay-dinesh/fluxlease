@@ -1,0 +1,154 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/lootcopper/main/ap-VJQHUN8RJbBTtgLiJ0wfeJ
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/pranay/.t3/projects/research-paper/fluxlease/scripts/modal_vllm_fluxl
+│   ease_l4x4.py
+├── 🔨 Created mount 
+│   /Users/pranay/.t3/projects/research-paper/fluxlease/scripts/modal_vllm_fluxl
+│   ease_asymmetric.py
+├── 🔨 Created mount 
+│   /Users/pranay/.t3/projects/research-paper/fluxlease/scripts/modal_vllm_fluxl
+│   ease_pilot.py
+├── 🔨 Created mount 
+│   /Users/pranay/.t3/projects/research-paper/fluxlease/src/fluxlease
+└── 🔨 Created function Benchmark.*.
+/Users/pranay/.t3/projects/research-paper/fluxlease/results/modal_l4x4/20261221_214809
+0, GPU-f3850ce1-df1d-091a-c184-b6e03e62039b, NVIDIA L4, 23034 MiB
+1, GPU-8ae4a098-7eaf-4509-22e9-d3d4f0035a8f, NVIDIA L4, 23034 MiB
+2, GPU-d7859e7d-84d3-4b15-4be4-4eb32ef16425, NVIDIA L4, 23034 MiB
+3, GPU-2ec54eb1-6dc4-9d59-00e4-a2fbb328ecf9, NVIDIA L4, 23034 MiB
+
+Startup 0 ['', '', '', '']
+Startup 10 ["886] Asynchronous scheduling is enabled.\n(APIServer pid=6) INFO 12-22 04:48:43 [kernel.py:212] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])\n", "886] Asynchronous scheduling is enabled.\n(APIServer pid=7) INFO 12-22 04:48:43 [kernel.py:212] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])\n", "886] Asynchronous scheduling is enabled.\n(APIServer pid=8) INFO 12-22 04:48:43 [kernel.py:212] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])\n", "886] Asynchronous scheduling is enabled.\n(APIServer pid=9) INFO 12-22 04:48:43 [kernel.py:212] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])\n"]
+Startup 20 ['method=tcp://172.20.3.211:23723 backend=nccl\n(EngineCore pid=77) INFO 12-22 04:49:14 [parallel_state.py:1723] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A\n', 'method=tcp://172.20.3.211:31476 backend=nccl\n(EngineCore pid=63) INFO 12-22 04:49:14 [parallel_state.py:1723] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A\n', 'method=tcp://172.20.3.211:61936 backend=nccl\n(EngineCore pid=56) INFO 12-22 04:49:14 [parallel_state.py:1723] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A\n', 'method=tcp://172.20.3.211:27971 backend=nccl\n(EngineCore pid=70) INFO 12-22 04:49:14 [parallel_state.py:1723] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A\n']
+Startup 30 ['23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=77) INFO 12-22 04:49:38 [monitor.py:53] torch.compile took 9.39 s in total\n(EngineCore pid=77) INFO 12-22 04:49:38 [monitor.py:81] Initial profiling/warmup run took 0.29 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=63) INFO 12-22 04:49:38 [monitor.py:53] torch.compile took 9.01 s in total\n(EngineCore pid=63) INFO 12-22 04:49:38 [monitor.py:81] Initial profiling/warmup run took 0.29 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=56) INFO 12-22 04:49:38 [monitor.py:53] torch.compile took 9.34 s in total\n(EngineCore pid=56) INFO 12-22 04:49:38 [monitor.py:81] Initial profiling/warmup run took 0.29 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=70) INFO 12-22 04:49:38 [monitor.py:53] torch.compile took 9.25 s in total\n(EngineCore pid=70) INFO 12-22 04:49:38 [monitor.py:81] Initial profiling/warmup run took 0.29 s\n']
+Startup 40 ['23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=77) INFO 12-22 04:49:38 [monitor.py:53] torch.compile took 9.39 s in total\n(EngineCore pid=77) INFO 12-22 04:49:38 [monitor.py:81] Initial profiling/warmup run took 0.29 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=63) INFO 12-22 04:49:38 [monitor.py:53] torch.compile took 9.01 s in total\n(EngineCore pid=63) INFO 12-22 04:49:38 [monitor.py:81] Initial profiling/warmup run took 0.29 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=56) INFO 12-22 04:49:38 [monitor.py:53] torch.compile took 9.34 s in total\n(EngineCore pid=56) INFO 12-22 04:49:38 [monitor.py:81] Initial profiling/warmup run took 0.29 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=70) INFO 12-22 04:49:38 [monitor.py:53] torch.compile took 9.25 s in total\n(EngineCore pid=70) INFO 12-22 04:49:38 [monitor.py:81] Initial profiling/warmup run took 0.29 s\n']
+Startup 50 ['23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=77) INFO 12-22 04:49:38 [monitor.py:53] torch.compile took 9.39 s in total\n(EngineCore pid=77) INFO 12-22 04:49:38 [monitor.py:81] Initial profiling/warmup run took 0.29 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=63) INFO 12-22 04:49:38 [monitor.py:53] torch.compile took 9.01 s in total\n(EngineCore pid=63) INFO 12-22 04:49:38 [monitor.py:81] Initial profiling/warmup run took 0.29 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=56) INFO 12-22 04:49:38 [monitor.py:53] torch.compile took 9.34 s in total\n(EngineCore pid=56) INFO 12-22 04:49:38 [monitor.py:81] Initial profiling/warmup run took 0.29 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=70) INFO 12-22 04:49:38 [monitor.py:53] torch.compile took 9.25 s in total\n(EngineCore pid=70) INFO 12-22 04:49:38 [monitor.py:81] Initial profiling/warmup run took 0.29 s\n']
+Startup 60 ['23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=77) INFO 12-22 04:49:38 [monitor.py:53] torch.compile took 9.39 s in total\n(EngineCore pid=77) INFO 12-22 04:49:38 [monitor.py:81] Initial profiling/warmup run took 0.29 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=63) INFO 12-22 04:49:38 [monitor.py:53] torch.compile took 9.01 s in total\n(EngineCore pid=63) INFO 12-22 04:49:38 [monitor.py:81] Initial profiling/warmup run took 0.29 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=56) INFO 12-22 04:49:38 [monitor.py:53] torch.compile took 9.34 s in total\n(EngineCore pid=56) INFO 12-22 04:49:38 [monitor.py:81] Initial profiling/warmup run took 0.29 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=70) INFO 12-22 04:49:38 [monitor.py:53] torch.compile took 9.25 s in total\n(EngineCore pid=70) INFO 12-22 04:49:38 [monitor.py:81] Initial profiling/warmup run took 0.29 s\n']
+Startup 70 [',  9.79it/s]\nCapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  64%|██████▎   | 7/11 [00:00<00:00,  9.31it/s]\nCapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  82%|████████▏ | 9/11 [00:00<00:00,  9.72it/s]', '51:45 [gpu_model_runner.py:6063] Profiling CUDA graph memory: PIECEWISE=11 (largest=64), FULL=7 (largest=32)\n(EngineCore pid=63) INFO 12-22 04:51:46 [gpu_model_runner.py:6142] Estimated CUDA graph memory: 0.13 GiB total\n', ',  9.40it/s]\nCapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  45%|████▌     | 5/11 [00:00<00:00,  9.49it/s]\nCapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  55%|█████▍    | 6/11 [00:00<00:00,  9.46it/s]', '51:44 [gpu_model_runner.py:6063] Profiling CUDA graph memory: PIECEWISE=11 (largest=64), FULL=7 (largest=32)\n(EngineCore pid=70) INFO 12-22 04:51:46 [gpu_model_runner.py:6142] Estimated CUDA graph memory: 0.13 GiB total\n']
+Startup KV capacities [32928, 32928, 82544, 82544]
+Calibration 0 {'mean': 622.6253118749945, 'p50': 622.4953684999974, 'p95': 626.1327753499855, 'p99': 626.3703326699837} {'mean': 103.32209025000338, 'p50': 101.57823299999791, 'p95': 110.33507475000874, 'p99': 112.28126935000887}
+Calibration 1 {'mean': 658.235110874994, 'p50': 657.8232299999911, 'p95': 667.0628075000053, 'p99': 667.9548567000046} {'mean': 102.63303549999847, 'p50': 102.46588700000814, 'p95': 103.79620215001637, 'p99': 104.09423163001634}
+Calibration 2 {'mean': 667.7689497499948, 'p50': 669.9505944999942, 'p95': 674.6069381499808, 'p99': 675.5251340299799} {'mean': 104.15817587499987, 'p50': 103.3576094999944, 'p95': 107.92889089999846, 'p99': 109.29614377999144}
+Calibration 3 {'mean': 666.6796456249955, 'p50': 667.6106195000102, 'p95': 680.2086949999932, 'p99': 681.5526781999927} {'mean': 103.38312125000826, 'p50': 102.4254995000149, 'p95': 108.55943170001154, 'p99': 110.71121994001118}
+Starting main_1001_wall_clock_lease_1500ms
+Completed main_1001_wall_clock_lease_1500ms 212584.80361300003 {'mean': 981.2275502089851, 'p50': 885.8978535000115, 'p95': 2220.8068530000132, 'p99': 4121.172915490008}
+main_1001_wall_clock_lease_1500ms 212584.80361300003 {'mean': 981.2275502089851, 'p50': 885.8978535000115, 'p95': 2220.8068530000132, 'p99': 4121.172915490008}
+Starting main_1001_fluxlease_ttft
+Completed main_1001_fluxlease_ttft 197306.54122999994 {'mean': 529.6615961855455, 'p50': 266.74900049999997, 'p95': 1254.350200500003, 'p99': 1887.2323982400121}
+main_1001_fluxlease_ttft 197306.54122999994 {'mean': 529.6615961855455, 'p50': 266.74900049999997, 'p95': 1254.350200500003, 'p99': 1887.2323982400121}
+Starting main_1001_ray_prefix_affinity
+Completed main_1001_ray_prefix_affinity 212080.60595400003 {'mean': 1321.8094775566367, 'p50': 1035.4398994999792, 'p95': 3389.2963743000128, 'p99': 5794.662312039943}
+main_1001_ray_prefix_affinity 212080.60595400003 {'mean': 1321.8094775566367, 'p50': 1035.4398994999792, 'p95': 3389.2963743000128, 'p99': 5794.662312039943}
+Starting main_1001_fluxlease_api
+Completed main_1001_fluxlease_api 197795.16100000002 {'mean': 523.4779317656244, 'p50': 251.63942999995197, 'p95': 1350.4897585500155, 'p99': 1807.9743581200232}
+main_1001_fluxlease_api 197795.16100000002 {'mean': 523.4779317656244, 'p50': 251.63942999995197, 'p95': 1350.4897585500155, 'p99': 1807.9743581200232}
+Starting main_1001_static_affinity
+Completed main_1001_static_affinity 197764.50041999988 {'mean': 583.5889063183653, 'p50': 248.88090100011686, 'p95': 1763.6392710501007, 'p99': 2815.389317099962}
+main_1001_static_affinity 197764.50041999988 {'mean': 583.5889063183653, 'p50': 248.88090100011686, 'p95': 1763.6392710501007, 'p99': 2815.389317099962}
+Starting main_1001_jsq_work
+Completed main_1001_jsq_work 218149.62959499986 {'mean': 1439.8427887363257, 'p50': 1054.0047985000456, 'p95': 4023.6750986501493, 'p99': 5965.948176540044}
+main_1001_jsq_work 218149.62959499986 {'mean': 1439.8427887363257, 'p50': 1054.0047985000456, 'p95': 4023.6750986501493, 'p99': 5965.948176540044}
+Starting main_1002_ray_prefix_affinity
+Completed main_1002_ray_prefix_affinity 169806.397242 {'mean': 1633.6056896093764, 'p50': 1342.8421344999515, 'p95': 4039.849171199998, 'p99': 4948.296801910061}
+main_1002_ray_prefix_affinity 169806.397242 {'mean': 1633.6056896093764, 'p50': 1342.8421344999515, 'p95': 4039.849171199998, 'p99': 4948.296801910061}
+Starting main_1002_fluxlease_api
+Completed main_1002_fluxlease_api 145476.249372 {'mean': 552.3414715449203, 'p50': 276.24029300000257, 'p95': 1361.9069782500492, 'p99': 1835.7349530299896}
+main_1002_fluxlease_api 145476.249372 {'mean': 552.3414715449203, 'p50': 276.24029300000257, 'p95': 1361.9069782500492, 'p99': 1835.7349530299896}
+Starting main_1002_static_affinity
+Completed main_1002_static_affinity 159683.8583020001 {'mean': 640.2868540195348, 'p50': 268.47471750000113, 'p95': 1874.3649563500292, 'p99': 2673.5005600099166}
+main_1002_static_affinity 159683.8583020001 {'mean': 640.2868540195348, 'p50': 268.47471750000113, 'p95': 1874.3649563500292, 'p99': 2673.5005600099166}
+Starting main_1002_jsq_work
+Completed main_1002_jsq_work 181774.38750100008 {'mean': 2016.463979783207, 'p50': 1474.0861430000223, 'p95': 6252.917919950233, 'p99': 8001.116526349724}
+main_1002_jsq_work 181774.38750100008 {'mean': 2016.463979783207, 'p50': 1474.0861430000223, 'p95': 6252.917919950233, 'p99': 8001.116526349724}
+Starting main_1002_wall_clock_lease_1500ms
+Completed main_1002_wall_clock_lease_1500ms 163022.95556599984 {'mean': 1279.53035561133, 'p50': 949.6893709999786, 'p95': 4098.518665649978, 'p99': 6037.559663069946}
+main_1002_wall_clock_lease_1500ms 163022.95556599984 {'mean': 1279.53035561133, 'p50': 949.6893709999786, 'p95': 4098.518665649978, 'p99': 6037.559663069946}
+Starting main_1002_fluxlease_ttft
+Completed main_1002_fluxlease_ttft 145128.24713100007 {'mean': 527.4690466953016, 'p50': 249.90477499999906, 'p95': 1484.713817549933, 'p99': 2009.8369984197889}
+main_1002_fluxlease_ttft 145128.24713100007 {'mean': 527.4690466953016, 'p50': 249.90477499999906, 'p95': 1484.713817549933, 'p99': 2009.8369984197889}
+Starting main_1003_jsq_work
+Completed main_1003_jsq_work 214999.17707400027 {'mean': 1623.5848826308622, 'p50': 1282.2041599999975, 'p95': 4612.771050400054, 'p99': 6480.997901809965}
+main_1003_jsq_work 214999.17707400027 {'mean': 1623.5848826308622, 'p50': 1282.2041599999975, 'p95': 4612.771050400054, 'p99': 6480.997901809965}
+Starting main_1003_static_affinity
+Completed main_1003_static_affinity 194925.334733 {'mean': 498.80445095507235, 'p50': 236.8815850002211, 'p95': 1483.8841086998352, 'p99': 2483.276518349693}
+main_1003_static_affinity 194925.334733 {'mean': 498.80445095507235, 'p50': 236.8815850002211, 'p95': 1483.8841086998352, 'p99': 2483.276518349693}
+Starting main_1003_fluxlease_ttft
+Completed main_1003_fluxlease_ttft 201332.13049799995 {'mean': 599.7387837558765, 'p50': 278.07474249994084, 'p95': 1547.4999904498877, 'p99': 2988.512043909976}
+main_1003_fluxlease_ttft 201332.13049799995 {'mean': 599.7387837558765, 'p50': 278.07474249994084, 'p95': 1547.4999904498877, 'p99': 2988.512043909976}
+Starting main_1003_wall_clock_lease_1500ms
+Completed main_1003_wall_clock_lease_1500ms 204866.41021200013 {'mean': 1012.2074486445347, 'p50': 950.1363870001551, 'p95': 2463.505292750023, 'p99': 3329.896478169987}
+main_1003_wall_clock_lease_1500ms 204866.41021200013 {'mean': 1012.2074486445347, 'p50': 950.1363870001551, 'p95': 2463.505292750023, 'p99': 3329.896478169987}
+Starting main_1003_fluxlease_api
+Completed main_1003_fluxlease_api 194297.609665 {'mean': 607.5429730273423, 'p50': 294.75615149999066, 'p95': 1504.937197200186, 'p99': 2693.117471959949}
+main_1003_fluxlease_api 194297.609665 {'mean': 607.5429730273423, 'p50': 294.75615149999066, 'p95': 1504.937197200186, 'p99': 2693.117471959949}
+Starting main_1003_ray_prefix_affinity
+Completed main_1003_ray_prefix_affinity 212896.9236779999 {'mean': 1203.7736982812469, 'p50': 1041.3587279999774, 'p95': 3039.518762199945, 'p99': 4086.218615580026}
+main_1003_ray_prefix_affinity 212896.9236779999 {'mean': 1203.7736982812469, 'p50': 1041.3587279999774, 'p95': 3039.518762199945, 'p99': 4086.218615580026}
+Starting control_1001_jsq_work
+Completed control_1001_jsq_work 27023.961111000062 {'mean': 1755.3146998645702, 'p50': 1121.169454999972, 'p95': 4090.8061649997762, 'p99': 5082.187567300183}
+control_1001_jsq_work 27023.961111000062 {'mean': 1755.3146998645702, 'p50': 1121.169454999972, 'p95': 4090.8061649997762, 'p99': 5082.187567300183}
+Starting control_1001_fluxlease_ttft
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /Users/pranay/.t3/projects/research-paper/fluxlease/scripts/modal_vllm_fluxl │
+│ ease_l4x4.py:311 in main                                                     │
+│                                                                              │
+│   310 │   │   if result is None:                                             │
+│ ❱ 311 │   │   │   raise RuntimeError(files["error.txt"].decode())            │
+│   312 │   │   print(result["label"], result["elapsed_ms"], result["ttft_ms"] │
+╰──────────────────────────────────────────────────────────────────────────────╯
+RuntimeError: Traceback (most recent call last):
+  File "/root/modal_vllm_fluxlease_l4x4.py", line 148, in measure
+    result = await self.run_one(
+             ^^^^^^^^^^^^^^^^^^^
+  File "/root/fluxlease/scripts/modal_vllm_fluxlease_asymmetric.py", line 351, 
+in run_one
+    raise RuntimeError(
+RuntimeError: Cold start or metric verification failed: {'policy': 
+'fluxlease_ttft', 'requests': 96, 'elapsed_ms': 26558.42589699978, 'ttft_ms': 
+{'mean': 1642.1601952083383, 'p50': 974.0256314998987, 'p95': 4181.428495999739,
+'p99': 4830.363448600154}, 'e2e_ms': {'mean': 10534.602138479173, 'p50': 
+11145.663633999902, 'p95': 13303.259426250064, 'p99': 13495.158144349898}, 
+'makespan_ms': {'mean': 10534.629094760428, 'p50': 11145.691194499932, 'p95': 
+13303.284382750007, 'p99': 13495.19054969994}, 'worker_counts': [27, 25, 22, 
+22], 'C_hat': [32768.0, 32768.0, 32768.0, 32768.0], 'decode_ms_per_req': 
+[6895.398631085215, 7141.3130049088695, 7595.040023579967, 7800.196163906789], 
+'updates': [0, 0, 0, 0], 'shocks': [0, 0, 0, 0], 'skipped': [0, 0, 0, 0], 
+'censored': [0, 0, 0, 0], 'models': [{'coefs': [281.73261825063736, 
+177.80256429612425, 6.344582951766725], 'sigma': 16.751376939479282, 'samples': 
+5}, {'coefs': [87.63573473854262, 244.02440077955274, 0.0], 'sigma': 
+11.307228138055738, 'samples': 1}, {'coefs': [66.97981459408095, 
+269.6691309902462, 8.376473271337566], 'sigma': 29.93509623542624, 'samples': 
+7}, {'coefs': [212.94773659831677, 214.92713256377718, 10.196134713486353], 
+'sigma': 27.043251778312502, 'samples': 5}], 'final_error_pct': 
+[0.4859086491739606, 0.4859086491739606, 60.30238418298119, 60.30238418298119], 
+'capacity_mae_pct': 30.39414641607758, 'detector': {'same_worker': 0, 'usable': 
+0, 'true_positive': 0, 'predicted_hits': 0, 'actual_hits': 0, 'precision': None,
+'recall': None, 'false_positive': 0, 'false_negative': 0, 'true_negative': 0, 
+'balanced_accuracy': None, 'censored_overlapped': 0, 'censored_misses': 0}, 
+'usage_hits': 1296, 'usage_queries': 246160, 'usage_hit_pct': 
+0.5264868378290543, 'returns': 0, 'misses': 0, 'same_worker_returns': 0, 
+'same_worker_misses': 0, 'same_worker_misses_by_worker': [0, 0, 0, 0], 
+'final_mae_pct': 30.394146416077575, 'preemptions': 1, 'migrations': 0, 
+'before': [{'vllm:prefix_cache_queries_total': 12453392.0, 
+'vllm:prefix_cache_hits_total': 4650080.0, 'vllm:num_preemptions_total': 2.0}, 
+{'vllm:prefix_cache_queries_total': 11534528.0, 'vllm:prefix_cache_hits_total': 
+4108048.0, 'vllm:num_preemptions_total': 3.0}, 
+{'vllm:prefix_cache_queries_total': 7937712.0, 'vllm:prefix_cache_hits_total': 
+4919696.0, 'vllm:num_preemptions_total': 0.0}, 
+{'vllm:prefix_cache_queries_total': 8047056.0, 'vllm:prefix_cache_hits_total': 
+5142160.0, 'vllm:num_preemptions_total': 0.0}], 'after': 
+[{'vllm:prefix_cache_queries_total': 12675408.0, 'vllm:prefix_cache_hits_total':
+4650080.0, 'vllm:num_preemptions_total': 3.0}, 
+{'vllm:prefix_cache_queries_total': 11783024.0, 'vllm:prefix_cache_hits_total': 
+4108048.0, 'vllm:num_preemptions_total': 3.0}, 
+{'vllm:prefix_cache_queries_total': 7993248.0, 'vllm:prefix_cache_hits_total': 
+4919696.0, 'vllm:num_preemptions_total': 0.0}, 
+{'vllm:prefix_cache_queries_total': 8102928.0, 'vllm:prefix_cache_hits_total': 
+5142160.0, 'vllm:num_preemptions_total': 0.0}], 'cache_init': 'verified_reset', 
+'workload': 'control', 'true_kv_capacity_tokens': [32928, 32928, 82544, 82544], 
+'prefix_hits': 0.0, 'prefix_queries': 581920.0, 'prefix_hit_pct': 0.0, 
+'cold_start_hits': 1296}
+

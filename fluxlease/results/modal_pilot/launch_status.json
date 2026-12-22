@@ -1,0 +1,29 @@
+{
+  "status": "completed",
+  "profile": "lootcopper",
+  "requested_gpu": "L4:2",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "url": "https://modal.com/apps/lootcopper/main/ap-iLBsZEvNCYXq93N4PlPMH9",
+  "measurements": "20261221_200129/summary.json",
+  "replay_requests_completed": 1024,
+  "previous_status": {
+    "status": "blocked_before_gpu_provisioning",
+    "profile": "lootcopper",
+    "requested_gpu": "L4:2",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "image_build": "success",
+    "error": "Please add a payment method to use L4 GPU functions.",
+    "attempts": [
+      {
+        "url": "https://modal.com/apps/lootcopper/main/ap-JU3hV4ZcC5CGwf9GIcYwnZ",
+        "log": "modal_run.log"
+      },
+      {
+        "url": "https://modal.com/apps/lootcopper/main/ap-aqXf9mRJ67tX9IQmPMzWQl",
+        "log": "modal_retry.log"
+      }
+    ],
+    "gpu_requests_completed": 0,
+    "measurements": null
+  }
+}

@@ -1,0 +1,64 @@
+\section{Gateway Design}
+\label{sec:design}
+
+\flux{} sits in front of unmodified OpenAI-compatible replicas as a thin routing proxy. As summarized in \cref{alg:route}, the design separates the fast routing decision from the slower statistical updates that refine capacity estimates after a request completes or emits its first token. For each session-prefix key, the gateway remembers the last worker that served it, the reusable prefix length carried into the next turn, and a bounded per-worker history of recent dispatches.
+
+\subsection{Tracking Distinct Intervening Work}
+To approximate each replica's LRU stack without reading backend state, the gateway maintains a per-worker \emph{Shadow-LRU} ordered by most recent touch. On dispatch, the router inserts a provisional entry whose footprint equals the prompt plus reserved output tokens; the first-token callback refreshes its recency, and request completion replaces the provisional size with the realized prompt-plus-output footprint and records the worker as the session's lease holder. Every touch deletes any prior entry for that session before appending the updated footprint at the head. Consequently, an active whale session can execute ten consecutive turns while another agent is paused and move ahead of that paused agent only once, rather than inflating its stack distance tenfold. Sessions evicted from the bounded shadow table are assigned infinite distance.
+
+In our Python simulator and live harness, each worker keeps a bounded ordered dictionary of 512 entries. In our Rust implementation (\cref{sec:rust_bench}), we replace the linear scan with an array-backed AVL tree ordered by touch sequence number, augmenting every node with its subtree token sum. Computing an inclusive suffix sum from a session's node takes a single walk to the root: start with the node's own footprint and its right subtree sum, and whenever ascending from a left child, add the parent's footprint and right subtree sum. Standard AVL rotations update only local subtree sums, keeping both touch updates and stack-distance lookups strictly $O(\log N)$ with $O(1)$ hash-directory lookup. Scanning $K$ candidate workers gives an overall dispatch cost of $O(K + \log N)$.
+
+\begin{algorithm}[t]
+\caption{Gateway events for a private chain}
+\label{alg:route}
+\footnotesize
+\begin{algorithmic}[1]
+\Procedure{Route}{$r=(s,L,H,O_{\max})$}
+\State $w\gets\mathrm{last}[s]$, $b\gets$ least work with headroom
+\State $j\gets b$, $D\gets\infty$
+\If{still in the short-prefix regime}
+  \State $j\gets$ shadow JSQ-work decision
+\ElsIf{$w$ exists and $H\ge H_{\min}$}
+  \State $D\gets\Call{SuffixSum}{w,s}$
+  \State $S\gets\sigma((\hat C_w-D)/\hat k_w)$
+  \If{$w$ eligible and \Call{GateOrProbe}{$w,b,S,H$}}
+    \State $j\gets w$
+  \EndIf
+\EndIf
+\State Save pre-touch distance if $j=w$ and eligible
+\State Mark overlaps, reserve work, touch $(j,s,L+O_{\max})$
+\State \Return $j$
+\EndProcedure
+\Procedure{OnFirstToken}{$r,T$}
+\State Retire prefill, refresh touch and remaining work
+\If{isolated cold prompt} \State Update prefill regression \EndIf
+\If{timing mode and eligible return}
+  \State $y\gets\Call{ClassifyOrCensor}{T,H,\mathrm{overlap}}$
+  \State If observed, correct credit and fit at $D-H/2$
+\EndIf
+\EndProcedure
+\Procedure{OnFinish}{$r,O,h_{\rm api}$}
+\If{usage mode and valid metadata}
+  \State Correct token credit using $\min(H,h_{\rm api})$
+  \State If eligible, fit $\mathbf{1}\{2h_{\rm api}\ge H\}$ at $D-H/2$
+\EndIf
+\State Release work, touch $(j,s,L+O)$, set last worker
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Lease Retention and Headroom Gating}
+Until a session's reusable prefix reaches $H_{\min}=256$ tokens, \flux{} delegates directly to a shadow JSQ-work balancer so short-prefix or single-turn traffic incurs no routing penalty. Once $H \ge H_{\min}$, the router filters candidate destinations to workers whose current in-flight KV reservations plus the incoming request stay within 90\% of estimated capacity $\hat{C}_w$ (falling back to all workers if every replica exceeds that threshold, and breaking ties in favor of higher headroom). Each worker's queued work estimate combines unfinished prefill time with a learned concurrency penalty; in the simulation campaign and four-GPU experiments, it also adds 3\% of the moving-average decode duration per active decode (omitted in the earlier two-GPU calibrated run).
+
+The implemented gate closely follows~\eqref{eq:marginal_gate} with two practical adjustments. First, we use the uncontaminated logistic survival probability $S = \sigma((\hat{C}_w - D)/\hat{k}_w)$, require $S > 0.05$, and halve the queue multiplier when even the least-loaded alternative already has a queued prefill (avoiding pointless migrations into another busy queue). Second, so that capacity estimates can still discover upward headroom on large replicas, we permit an exploratory probe back to $w$ with probability $0.08$ during a worker's first 30 updates or whenever $0.05 < S < 0.95$, provided full reuse would justify the queue differential.
+
+\subsection{Two-Tier Feedback and Capacity Fitting}
+Because deployed serving endpoints expose different levels of response metadata, \flux{} supports two strictly black-box feedback modes that feed the same Shadow-LRU and capacity learner.
+
+In \textbf{timing mode} (\textsc{FluxLease-TTFT}), each worker fits a three-feature exponentially weighted recursive least-squares (EW-RLS) model (intercept, prompt length in thousands of tokens, and active decode count; forgetting factor 0.97) strictly on isolated cold prompts, rejecting large upper-tail residual spikes after initialization. On a returning turn with predicted cold latency $T_c$, expected savings $g=\hat\beta H$, and residual scale $\sigma$, we skip low-SNR turns ($g < 3\sigma$) and accept a fast hit whenever raw TTFT satisfies $T \le T_c - g + 2.5\sigma$. Slow observations are treated conservatively: we censor any return that overlapped another prefill on the same worker, exceeded the concurrency range seen during calibration, took longer than $T_c + 3\sigma$, or arrived while reservations exceeded 85\% of $\hat{C}_w$. Uncensored returns receive a soft Gaussian posterior $y = \sigma_{\rm logit}(g(T_c - g/2 - T)/\sigma^2)$.
+
+In \textbf{API-usage mode} (\textsc{FluxLease-API}), the gateway reads \texttt{cached\_tokens} from the completed response JSON, marks a return warm whenever at least half of $H$ was served from cache, and adjusts its token accounting using $\min(H, h_{\rm api})$. Missing usage records are skipped unless the backend's zero-hit omission convention has been verified. Neither mode attributes feedback from a migrated request to the abandoned worker.
+
+Both modes pass finite same-worker observations into the same penalized capacity estimator at adjusted distance $d = D - H/2$ (targeting the half-prefix survival boundary). Each worker maintains a sliding window of \flwindow{} samples decayed by 0.95 per update and maximizes the $\epsilon$-contaminated log-likelihood from \cref{thm:observability} ($\epsilon=0.03$) regularized by a broad quadratic prior centered at 32,768 tokens (scale $2\times$ prior). Because a contaminated likelihood can be non-concave, the solver evaluates a coarse grid from 4,096 to 256,000 tokens to locate candidate peaks before refining locally, updates the transition width to $\hat{k}_w = \max(512, 0.08\hat{C}_w)$, and caps ordinary single-step moves at 15\%. To respond when a worker genuinely loses capacity mid-run, two consecutive low-survival labels ($y < 0.15$) at distances below $0.75\hat{C}_w$ trigger a shock decay (multiplying older sample weights by 0.30) and lift the 15\% step cap for that update (\cref{fig:capacity}).
+
+Finally, implementing the engine in Rust surfaced a subtle numerical edge case in the EW-RLS regression: long stretches of collinear cold prompts cause the unregularized covariance matrix under 0.97 forgetting to wind up toward overflow. Our Rust implementation preallocates all hash directories, AVL nodes, pending tables, and fit buffers up front (recycling the oldest shadow slot when full and returning an explicit error if the pending table saturates), and resets covariance uncertainty whenever an innovation or diagonal entry becomes invalid while preserving the learned coefficients. Note that model refits currently run synchronously inside callbacks, which we isolate separately from critical-path dispatch latency in \cref{sec:rust_bench}.

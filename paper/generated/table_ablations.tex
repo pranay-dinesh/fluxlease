@@ -1,0 +1,27 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Wave 960} & \multicolumn{3}{c}{Continuous 320} & \multicolumn{3}{c}{Shock 320} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Variant & Mean & Err & MAPE & Mean & Err & MAPE & Mean & Err & MAPE \\
+\midrule
+TTFT & 181.57 & 4.8 & 38.8 & 31.51 & 3.4 & 8.6 & 27.48 & 3.9 & 38.5 \\
+API & 182.73 & 16.2 & 28.4 & 31.54 & 2.3 & 5.3 & 27.29 & 2.8 & 25.0 \\
+Scalar & 188.81 & 15.2 & 15.3 & 32.73 & 6.7 & 18.1 & 28.20 & 5.2 & 36.7 \\
+Survival & 192.92 & 4.7 & 40.2 & 32.01 & 4.9 & 12.4 & 27.79 & 4.0 & 36.7 \\
+Bracket & 180.26 & 6.9 & 28.4 & 31.83 & 2.0 & 26.5 & 27.46 & 2.9 & 50.2 \\
+Subtract & 181.06 & 16.8 & 28.3 & 31.87 & 2.3 & 5.4 & 27.18 & 2.4 & 24.4 \\
+\bottomrule
+\end{tabular*}
+\par\medskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{Mean TTFT} & \multicolumn{4}{c}{p99 TTFT} & \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Control & JSQ & TTFT [CI] & API & P2C & JSQ & TTFT [CI] & API & P2C & Seeds \\
+\midrule
+No reuse & 33.8 & 33.8\,{\footnotesize [33.7,\,33.9]} & 33.8 & 34.0 & 42.5 & 42.5\,{\footnotesize [42.3,\,42.8]} & 42.5 & 43.4 & 12 \\
+Short prefix & 34.9 & 34.9\,{\footnotesize [34.7,\,35.1]} & 34.9 & 36.3 & 57.9 & 57.9\,{\footnotesize [57.4,\,58.4]} & 57.9 & 69.9 & 12 \\
+Uniform & 33.4 & 23.0\,{\footnotesize [22.7,\,23.2]} & 22.9 & 35.0 & 54.5 & 49.8\,{\footnotesize [49.4,\,50.2]} & 49.8 & 69.9 & 12 \\
+Infinite & 22.8 & 10.5\,{\footnotesize [10.4,\,10.6]} & 10.6 & 24.5 & 61.6 & 41.6\,{\footnotesize [41.4,\,41.8]} & 41.7 & 70.8 & 12 \\
+\bottomrule
+\end{tabular*}

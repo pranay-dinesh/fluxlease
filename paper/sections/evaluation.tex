@@ -1,0 +1,94 @@
+\section{Evaluation}
+\label{sec:eval}
+
+We structure our evaluation around five questions: how \flux{} performs on live asymmetric GPUs, how much capacity information raw TTFT vs.\ API usage actually captures, how closely black-box leasing approaches a white-box KV oracle across load regimes, which components matter most, and what the router costs on the critical path.
+
+\subsection{Live Asymmetric Four-GPU Serving}
+\Cref{fig:live} and \cref{tab:live} summarize the three-seed four-L4 benchmark. Compared with Ray-style affinity, both \flux{} variants kept far more prompt tokens warm and lowered TTFT in every paired seed: \textsc{FluxLease-API} cut mean TTFT by \flapiMean\% and p99 TTFT by \flapiTail\% (and reduced E2E by 32.8\% and session span by 23.9\%). Against fixed 1.5\,s wall-clock leases and stateless JSQ-work, the latency gap was wider still.
+
+The comparison with static session affinity highlights the core locality-versus-balance tradeoff. Static pinning held the highest overall cache hit rate (75.5\% vs.\ 73.4\% for API) and the lowest mean E2E and session span, while \textsc{FluxLease-API} cut average p99 TTFT by \flstaticTail\% (winning on \flwins{} of \flseeds{} seeds, with one reversal) and tightened E2E variance across seeds by roughly $7\times$ ($\pm 52$\,ms vs.\ $\pm 367$\,ms) at the cost of \flstaticEnd\% higher mean E2E. Even the two \flux{} modes traded slightly across metrics: timing mode reached the first token slightly faster on average (\fltMean{}\,ms vs.\ \fluMean{}\,ms), whereas API mode delivered the tighter p99 tail, reflecting how avoiding a congested prefill queue improves TTFT without necessarily speeding up subsequent concurrent decode batches.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_l4x4_live.pdf}
+\caption{Four L4 workers. Bars show the mean and within-run p99 TTFT averaged across \flseeds{} paired seeds. Error bars show one sample SD. The API variant reduced mean and p99 TTFT by \flapiMean\% and \flapiTail\% against Ray-style affinity.}
+\label{fig:live}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{Calibrated two-worker runs. Latencies in ms. Labels and labeled misses use same-worker denominators. Online is dispatch MAPE (\%). The last columns replay the row's fixed routes and times under each feedback rule. Each entry gives final MAE in tokens / MAPE in percent.}
+\label{tab:pair}
+\tabdata{l4x2_observability}
+\end{table*}
+
+\subsection{Observability: Raw TTFT vs.\ API Usage}
+On live GPUs, the clearest contrast between \textsc{FluxLease-TTFT} and \textsc{FluxLease-API} is not latency—it is what each learner gets to see (\cref{fig:capacity}). Across all four-GPU same-worker returns, timing feedback accepted \fltCover{} observations while usage feedback used all \fluCover{}. Restricting to actual eviction misses reveals the bottleneck predicted by \cref{thm:observability}(b): timing mode labeled only \fltMiss{} live misses because almost every eviction happened during bursty periods with overlapping prefills, whereas usage feedback observed all \fluMiss{}. Without reliable miss samples to pin down the upper boundary, \textsc{FluxLease-TTFT} finished with \fltFit\% capacity MAPE across the four asymmetric GPUs, while \textsc{FluxLease-API} converged to \fluFit\% MAPE (still modestly underestimating the second large worker on average).
+
+Our earlier two-GPU pilot's request~\flreq{} explained why relaxing that overlap veto is dangerous: subtracting an inferred predecessor queue wait turned a zero-cached-token cold prefill into a \flresid{}\,ms phantom hit, whereas keeping the overlap veto avoids mistaking delayed hits for misses at the cost of blinding the timing estimator during congestion. To separate learning accuracy from routing feedback loops, \cref{tab:pair} replays both fixed two-GPU histories under each learner offline. Holding routes and timestamps fixed, API feedback lowered final capacity error on both traces (reaching 3.65\% MAPE on the API trace vs.\ 16.29\% for timing mode, and 7.26\% vs.\ 10.19\% on the timing trace). On the live two-GPU runs themselves, API mode still showed higher across-dispatch MAPE during startup ramp-up and slightly higher E2E than timing mode despite cutting p99 TTFT to 3.10\,s.
+
+\begin{table*}[t]
+\caption{Main simulation matrix. Mean TTFT in ms and share of the instantaneous oracle's mean gain over JSQ-work. Deltas subtract Ray-style affinity in ms. Brackets give paired 95\% bootstrap intervals. Negative latency differences favor \flux{}.}
+\label{tab:sim}
+\tabdata{tier1_main}
+\end{table*}
+
+\subsection{Simulation, White-Box Oracles, and Overload Limits}
+To measure how much of a privileged router's benefit a black-box gateway can recover, we define the recovered share of the zero-delay white-box oracle's mean TTFT improvement over JSQ-work as
+\[
+  R(P)=100\,\frac{T_{\rm JSQ}-T_P}{T_{\rm JSQ}-T_{\rm oracle}}
+\]
+whenever the denominator is positive. Because the white-box oracle optimizes one dispatch greedily rather than solving a multi-step dynamic program, a policy that migrates slightly earlier can occasionally score above 100\%.
+
+Across all four \flsmall{}-session workloads in \cref{tab:sim}, both \flux{} variants recover \flbottom--\fltop\% of the zero-delay oracle's gain and significantly outperform Ray-style affinity on mean TTFT, p99 TTFT, and E2E. As \cref{fig:oracle} shows, black-box leasing also matches or edges out the 200\,ms delayed white-box oracle at moderate scale, though stale snapshots do not degrade monotonically because occasional delayed decisions accidentally relieve future contention.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_phase_diagram.pdf}
+\caption{Continuous wave with \flsmall{} sessions and \flgridSeeds{} seeds per cell. The curves show selected slices of the \flgridN{}-cell grid. Left, mean TTFT on logarithmic axes at wave ratio $\kappa=6$. Right, lease error for a \flbaseDelay\,s timeout and usage feedback at three wave ratios.}
+\label{fig:grid}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_oracle_and_ablations.pdf}
+\caption{Left, mean TTFT and 95\% bootstrap intervals at \flsmall{} sessions. The two oracles use current and 200\,ms-old cache snapshots. Right, dispatch capacity MAPE for the continuous wave. Component removals use timing feedback.}
+\label{fig:oracle}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{Component substitutions and controls. Each upper group gives mean TTFT (ms), lease error (\%) and dispatch MAPE (\%). Below, the first four latency columns are means and the next four are p99s (ms). Brackets give 95\% intervals for timing mode.}
+\label{tab:abl}
+\tabdata{ablations}
+\end{table*}
+
+Pushing the simulator to \fllarge{} sessions exposes a clear failure boundary. On the \fllarge{}-session continuous wave, both \flux{} modes still beat Ray-style affinity on mean TTFT but lose on p99; under the \fllarge{}-session capacity shock, recovery drops sharply to \flrecT\% (TTFT) and \flrecU\% (API), both p99s exceed JSQ-work's \flshockJSQ\,ms, and a plain \flbaseDelay\,s wall-clock lease achieves \flshockTTL\,ms mean TTFT. Once replicas operate right against admission limits after a sudden shrink, predicting cache survival accurately is no longer enough—small headroom misestimates trigger cascading admission stalls.
+
+Across the \flgridN{}-cell continuous-wave phase grid (\cref{fig:grid}), \flux{} captures \flgridWins{} of \flgridN{} cells (\flapiWins{} won by API, \flttftWins{} by TTFT) while holding lease prediction error far below the \flbaseDelay\,s fixed timeout across wave ratios $\kappa \in \{1, 6, 10\}$, consistent with \cref{thm:invariance}(b). Still, two caveats stand out: API alone loses to the fixed timeout in \flapiLosses{} short-pause cells (and at $\kappa=\fllossK$, median pause \fllossP{}\,ms, the fixed timeout wins outright despite much higher lease error because an occasional wrong hit prediction is cheap when the target replica happens to be idle), and testing one timeout does not prove optimality over every possible static TTL.
+
+We also checked whether prefix-tree eviction alters these rankings by re-running the \flsmall{}-session continuous wave and shock workloads under radix-tree LRU. For every paired seed and policy, mean TTFT, p99 TTFT, and hit rate matched flat block LRU to numerical precision—expected for disjoint growing chains released suffix-first, though branching shared prompts could diverge.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_rust_scaling.pdf}
+\caption{Single-threaded API route latency by active session count at $K=\flscaleK$ and by replica count at $N=\flscaleN$. Each point summarizes \flroutes{} timed calls. Callback times and memory use appear in \cref{tab:rust}.}
+\label{fig:rust}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{Rust microbenchmark. The first three percentiles are API route times in ns, followed by timing-mode route p99. Bytes per key and decimal MB cover owned router storage. Callback pairs report median / p99 in microseconds including a refit.}
+\label{tab:rust}
+\tabdata{rust}
+\end{table*}
+
+\subsection{Ablations and Negative Controls}
+\Cref{fig:oracle} and \cref{tab:abl} isolate each component of \textsc{FluxLease-TTFT} one substitution at a time: replacing the Shadow-LRU with a net scalar token counter (\emph{Scalar}), dropping the queue and headroom gate (\emph{Survival}), reverting to a hard interval midpoint (\emph{Bracket}), or restoring FCFS wait subtraction without slow-side censoring (\emph{Subtract}).
+
+Both \emph{Scalar} and \emph{Survival} degrade mean TTFT across every tested workload—on the \fllarge{}-session wave, dropping the queue gate adds 11.4\,ms to mean TTFT and dropping the Shadow-LRU triples lease error from 4.8\% to 15.2\%. Hard interval brackets inflate capacity MAPE sharply on the continuous wave (8.6\% to 26.5\%) and shock (38.5\% to 50.2\%), though they slightly edge out penalized MLE on raw wave latency. Likewise, \emph{Subtract} looks harmless in the serialized simulator—precisely because serialized prefills lack the chunked co-batching that broke it on live vLLM. Overall, our data supports the Shadow-LRU clock and queue gate more cleanly than a universal latency gain from robust fitting alone.
+
+On our negative controls (\cref{tab:abl}), both \flux{} variants collapse identically to JSQ-work when prompts have zero reuse or only 128-token prefixes, while still delivering clean gains on uniform four-turn sessions and effectively infinite caches. On the live four-GPU single-turn control (\cref{tab:live}), usage hits were zero and mean TTFT matched JSQ-work closely (895.5\,ms for API vs.\ 895.9\,ms for JSQ-work; an earlier control attempt at tighter 200\,ms spacing hit a preemption with anomalous cached-token accounting, so we archived that run and repeated all three control policies together at \flretry{}\,ms spacing on fresh L4s).
+
+\subsection{Routing Overhead and Memory Footprint}
+\label{sec:rust_bench}
+\Cref{fig:rust} and \cref{tab:rust} measure the single-threaded Rust data plane on an \flcpu{}. At $K=\flscaleK$ replicas, routing stays well below a microsecond through \flsubN{} active sessions (p99.9 = \flsubTail{}\,ns); scaling to \flmaxN{} active sessions brings median, p99, and p99.9 route latency to \flmaxMedian{}, \flmaxTail{}, and \flmaxExtreme{}\,$\mu$s while using \flmem{}\,MB of owned memory (112.4\,bytes/session) and zero hot-path heap allocations. Across replica counts $K \in \{2, 4, 16, 64\}$ at \flscaleN{} sessions, scanning more replicas offsets shorter per-replica AVL trees, keeping p99 route latency between 334 and 417\,ns.
+
+The dominant CPU cost is not routing, but the synchronous 80-sample MLE refit inside callbacks ($\approx$100\,$\mu$s in API mode, $\approx$119\,$\mu$s in timing mode)---still three orders of magnitude below GPU prefill latency ($\approx$103\,ms warm TTFT on L4), yet large enough that production deployments handling thousands of requests per second should run refits asynchronously or every $m$ observations off the dispatch thread.

@@ -1,0 +1,13 @@
+jsq_work preemptions 2.0 misses 89 same-worker [18, 14]
+static_affinity preemptions 6.0 misses 123 same-worker [104, 19]
+ray_prefix_affinity preemptions 5.0 misses 139 same-worker [122, 17]
+wall_clock_lease_1500ms preemptions 3.0 misses 135 same-worker [54, 47]
+fluxlease preemptions 8.0 misses 172 same-worker [60, 98]
+Censor reasons in priority order Counter({'overlap': 196, 'extrapolation_only': 30, 'pressure': 21, 'long_ttft': 2})
+Frozen-state predictions for extrapolation-only exclusions Counter({'TP': 30})
+control_jsq_work preemptions 1.0 misses 0 same-worker [0, 0]
+control_fluxlease preemptions 1.0 misses 0 same-worker [0, 0]
+Censor reasons in priority order Counter()
+Frozen-state predictions for extrapolation-only exclusions Counter()
+.
+1 passed in 0.14s

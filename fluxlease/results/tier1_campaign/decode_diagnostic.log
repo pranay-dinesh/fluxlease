@@ -1,0 +1,16 @@
+✓ Initialized. View run at 
+https://modal.com/apps/lootcopper/main/ap-2N7zNen0v7oaHdVov8LKnI
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/pranay/.t3/projects/research-paper/fluxlease/scripts/decode_diagnosti
+│   c.py
+├── 🔨 Created mount 
+│   /Users/pranay/.t3/projects/research-paper/fluxlease/scripts/modal_cpu_tier1_
+│   campaign.py
+├── 🔨 Created mount 
+│   /Users/pranay/.t3/projects/research-paper/fluxlease/src/fluxlease
+└── 🔨 Created function diagnostic.
+{"fluxlease_ttft": {"mean_ttft_ms": {"before": 107.26730291898055, "after": 112.32254704504938, "delta": 5.055244126068842, "ci95": [-2.3369856056225453, 12.028396436619389], "p": 0.3876953125}, "p99_ttft_ms": {"before": 1183.1406870685985, "after": 1136.7017585870292, "delta": -46.4389284815691, "ci95": [-189.92854071050806, 104.58563980355488], "p": 0.7744140625}, "mean_e2e_ms": {"before": 206.50924161829508, "after": 211.53851388978353, "delta": 5.029272271488409, "ci95": [-2.3464418643874807, 11.99518785129955], "p": 0.7744140625}, "mean_session_makespan_ms": {"before": 17929.746857467177, "after": 17967.745560378302, "delta": 37.99870291112378, "ci95": [-16.944024046430034, 90.19831735477686], "p": 0.7744140625}, "capacity_mae_pct": {"before": 25.596179664934088, "after": 25.478758383527065, "delta": -0.1174212814070182, "ci95": [-4.050553533905706, 3.556031849078464], "p": 0.3876953125}, "shock_gate": {"before": 0.4166666666666667, "after": 0.25, "delta": -0.16666666666666666, "ci95": [-0.5833333333333334, 0.25], "p": 0.6875}}, "fluxlease_api": {"mean_ttft_ms": {"before": 109.95147815104717, "after": 109.91738544377023, "delta": -0.03409270727694332, "ci95": [-4.5555738540229465, 5.181536385460406], "p": 0.3876953125}, "p99_ttft_ms": {"before": 757.6938866169952, "after": 790.4263286949168, "delta": 32.732442077921796, "ci95": [-58.18008380891274, 120.7976736793126], "p": 0.3876953125}, "mean_e2e_ms": {"before": 209.1929351773383, "after": 209.1511859950975, "delta": -0.041749182240835125, "ci95": [-4.551924964466216, 5.171499664227901], "p": 0.3876953125}, "mean_session_makespan_ms": {"before": 17950.936002273138, "after": 17950.416403880594, "delta": -0.5195983925389859, "ci95": [-33.414518494255745, 37.63528606645541], "p": 0.3876953125}, "capacity_mae_pct": {"before": 17.44988498050818, "after": 17.137140797607135, "delta": -0.31274418290104694, "ci95": [-1.7606693295199316, 1.0346418281577305], "p": 0.7744140625}, "shock_gate": {"before": 0.5833333333333334, "after": 0.5833333333333334, "delta": 0.0, "ci95": [-0.25, 0.25], "p": 1.0}}}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/lootcopper/main/ap-2N7zNen0v7oaHdVov8LKnI

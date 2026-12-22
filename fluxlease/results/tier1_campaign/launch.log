@@ -1,0 +1,78 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/lootcopper/main/ap-EFwk3X0Ap5sn3GbD727sLF
+Building image im-FXTHBOCO0dKrQabBetWTwV
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install numpy==2.2.6
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Collecting numpy==2.2.6
+  Downloading http://pypi-mirror.modal.local:5555/simple/numpy/numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/numpy/numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.5/16.5 MB 874.8 MB/s eta 0:00:00
+Installing collected packages: numpy
+Successfully installed numpy-2.2.6
+
+[notice] A new release of pip is available: 25.1.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 515.79ms
+
+Built image im-FXTHBOCO0dKrQabBetWTwV in 3.68s
+
+
+Building image im-QV3CMR6yma6n3NzmGXjuQf
+
+=> Step 0: FROM base
+
+=> Step 1: ENV OPENBLAS_NUM_THREADS=1
+
+=> Step 2: ENV OMP_NUM_THREADS=1
+Saving image...
+Image saved, took 359.17ms
+
+Built image im-QV3CMR6yma6n3NzmGXjuQf in 817.47ms
+
+
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/pranay/.t3/projects/research-paper/fluxlease/scripts/modal_cpu_tier1_
+│   campaign.py
+├── 🔨 Created mount 
+│   /Users/pranay/.t3/projects/research-paper/fluxlease/src/fluxlease
+└── 🔨 Created function campaign.
+10/307 batches in 13.3s
+20/307 batches in 24.7s
+30/307 batches in 36.8s
+40/307 batches in 46.1s
+50/307 batches in 53.2s
+60/307 batches in 65.6s
+70/307 batches in 77.8s
+80/307 batches in 87.2s
+90/307 batches in 94.3s
+100/307 batches in 105.1s
+110/307 batches in 116.9s
+120/307 batches in 126.6s
+130/307 batches in 132.9s
+140/307 batches in 143.5s
+150/307 batches in 152.8s
+160/307 batches in 158.2s
+170/307 batches in 164.2s
+180/307 batches in 169.4s
+190/307 batches in 174.2s
+200/307 batches in 177.0s
+210/307 batches in 181.9s
+220/307 batches in 185.6s
+230/307 batches in 189.6s
+240/307 batches in 194.2s
+250/307 batches in 197.4s
+260/307 batches in 201.9s
+270/307 batches in 206.3s
+280/307 batches in 209.3s
+290/307 batches in 213.6s
+300/307 batches in 218.6s
+307/307 batches in 227.7s
+/Users/pranay/.t3/projects/research-paper/fluxlease/results/tier1_campaign
+✓ App completed. View run at 
+https://modal.com/apps/lootcopper/main/ap-EFwk3X0Ap5sn3GbD727sLF

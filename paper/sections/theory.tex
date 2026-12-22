@@ -1,0 +1,136 @@
+\section{Theoretical Analysis}
+\label{sec:theory}
+
+We formalize the distributed multi-turn agent routing problem and establish three structural results that motivate \textsc{FluxLease}: (1) why fixed wall-clock TTL leases fail under non-stationary load while black-box Shadow-LRU stack distance is load-rate invariant; (2) why chunked-prefill co-batching breaks FCFS wait-subtraction, giving rise to a one-sided raw-TTFT observability law and bounded-influence capacity estimation; and (3) how marginal-value queue-gated leasing expands the cluster stability region while bounding worst-case whale tail delay.
+
+\subsection{System Model}
+Consider a cluster of $K \ge 2$ serving replicas $\mathcal{W} = \{1, \dots, K\}$ behind a black-box gateway router. Each replica $w \in \mathcal{W}$ maintains a block-level LRU KV cache of token capacity $C_w > 0$ (quantized in blocks of size $B$) and serves multi-turn agent sessions $s \in \mathcal{S}$. On turn $m \ge 1$, session $s$ submits a prompt of length $L_{s,m}$ tokens whose prefix of length $H_{s,m} \le L_{s,m}$ matches its previous turn's cached prompt and output ($H_{s,1} = 0$), followed by a stochastic tool-execution pause $\Delta t_{s,m} > 0$ after completion. Let $P_w(t) \ge 0$ denote the tokens currently pinned by in-flight requests on replica $w$ at time $t$.
+
+A gateway router is \emph{strictly black-box} if its routing decision at arrival time $t$ depends solely on its own prior routing history, request token counts, and post-event client-visible telemetry (TTFT, completion latency, and optionally standard OpenAI-API \texttt{cached\_tokens} returned after completion), with no access to backend KV tables, eviction streams, or true capacities $\{C_w\}$.
+
+\input{sections/assumptions}
+\subsection{Stack Distance and Wall-Clock Time}
+\label{sec:thm1}
+
+For each replica $w$, let the gateway maintain a \emph{Shadow-LRU} ordered list of distinct sessions routed to $w$, storing each session $s'$'s most recent KV footprint $f_{s'} = L_{s'} + O_{s'}$. When session $s$ returns at time $t$ after completing on replica $w$ at time $t_0 < t$, define its black-box stack distance as
+\begin{equation}
+\label{eq:stack_dist}
+D_w^{\mathrm{sh}}(s, t) \;:=\; H_{s} \;+\; \sum_{s' \in \mathcal{I}_w(t_0, t)} f_{s'},
+\end{equation}
+where $\mathcal{I}_w(t_0, t)$ is the set of \emph{distinct} sessions routed to $w$ after $t_0$ and before $t$ (each counted once at its latest footprint).
+
+\begin{theorem}[Stack-Distance Invariance and Wall-Clock TTL Lower Bound]
+\label{thm:invariance}
+Suppose replica $w$ operates a block-level LRU KV cache of capacity $C_w$ serving disjoint-prefix sessions routed exclusively through the gateway.
+\begin{enumerate}
+    \item[\textnormal{(a)}] \textbf{(Load-Rate Invariance)} Let $n_{\mathrm{int}} = |\mathcal{I}_w(t_0, t)|$ be the number of distinct intervening sessions and let $P_w^{\max} = \max_{u \in [t_0, t]} P_w(u)$ be the peak pinned occupancy during the pause. Then session $s$'s prefix of $H_s$ tokens survives eviction on replica $w$ whenever
+    \[
+        D_w^{\mathrm{sh}}(s, t) + P_w^{\max} \le C_w,
+    \]
+    and is evicted whenever $D_w^{\mathrm{sh}}(s, t) - (n_{\mathrm{int}} + 1) B > C_w$. In particular, this survival condition is invariant under any strictly increasing time-reparameterization $t \mapsto \phi(t)$ (i.e., arbitrary non-stationary arrival-rate waves $\lambda(t)$).
+    \item[\textnormal{(b)}] \textbf{(Minimax Wall-Clock TTL Failure)} Consider a two-regime non-stationary wave where replica $w$ alternates between a lull arrival rate $\lambda_L$ (fraction $\pi_L$ of returning turns) and a burst rate $\lambda_H = \kappa \lambda_L$ with $\kappa > 1$ (fraction $\pi_H = 1 - \pi_L$), with mean newly distinct session footprint $\bar{f}$ per unit time and continuous pause distribution $F$. Under Che's characteristic-time approximation~\cite{che2002hierarchical}, the lull and burst eviction lifetimes satisfy $T_L = \kappa T_H$ with $T_H = C_w / (\kappa \bar{f} \lambda_L)$. Then for \emph{any} fixed wall-clock lease duration $\tau > 0$, the combined false-expiration ($\mathrm{FE}$) and zombie-lease ($\mathrm{ZL}$) error rate satisfies
+    \begin{equation}
+    \label{eq:ttl_lb}
+\begin{gathered}\inf_{\tau > 0} [\mathbb{P}(\mathrm{FE}(\tau)) + \mathbb{P}(\mathrm{ZL}(\tau))] \\\;\ge\; \min(\pi_L, \pi_H) \cdot \mathbb{P}\!\left(\Delta t \in (T_H,\, \kappa T_H]\right).\end{gathered}\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For part (a), by Mattson's stack-distance characterization of LRU~\cite{mattson1970evaluation}, an idle block $b$ of session $s$ is evicted during $[t_0, t]$ if and only if at some instant $u \in [t_0, t]$ the total number of blocks strictly more recent than $b$ (plus pinned blocks) exceeds $\lfloor C_w / B \rfloor$. Because session prefixes are disjoint, any session $s' \in \mathcal{I}_w(t_0, t)$ that executes one or multiple turns during $[t_0, t]$ promotes its entire current block chain of $\lfloor f_{s'}/B \rfloor$ blocks to the MRU end; repeated turns by the same $s'$ re-touch blocks already strictly ahead of $b$ and add only incremental suffix blocks already captured by $s'$'s latest footprint $f_{s'}$. Summing over distinct $s' \in \mathcal{I}_w(t_0, t)$ together with $s$'s own $\lfloor H_s/B \rfloor$ prefix blocks gives exact idle stack occupancy within block quantization error at most $(n_{\mathrm{int}} + 1) B$. Because $\mathcal{I}_w(t_0, t)$ and $P_w^{\max}$ depend only on the event order and not on inter-arrival wall-clock durations, any monotone time warp $t \mapsto \phi(t)$ leaves survival unchanged.
+
+For part (b), fix any $\tau > 0$. A returning turn during a lull survives iff $\Delta t \le T_L = \kappa T_H$, so if $\tau < T_L$ every lull return with $\Delta t \in (\tau, T_L]$ is falsely expired: $\mathbb{P}(\mathrm{FE}(\tau)) \ge \pi_L \mathbb{P}(\Delta t \in (\tau, T_L])$. Symmetrically, a returning turn during a burst is evicted iff $\Delta t > T_H$, so if $\tau > T_H$ every burst return with $\Delta t \in (T_H, \tau]$ is a zombie lease: $\mathbb{P}(\mathrm{ZL}(\tau)) \ge \pi_H \mathbb{P}(\Delta t \in (T_H, \tau])$. For $\tau \in [T_H, T_L]$,
+\[
+\begin{aligned}&\mathbb{P}(\mathrm{FE}(\tau)) + \mathbb{P}(\mathrm{ZL}(\tau))\\
+&\;\ge\; \pi_H \mathbb{P}(\Delta t \in (T_H, \tau]) \\&\qquad{}+ \pi_L \mathbb{P}(\Delta t \in (\tau, \kappa T_H])\\
+&\;\ge\; \min(\pi_L, \pi_H)\,\mathbb{P}(\Delta t \in (T_H, \kappa T_H]).\end{aligned}
+\]
+For $\tau < T_H$ or $\tau > T_L$, one of the two intervals already covers $(T_H, \kappa T_H]$ completely, giving the same lower bound.
+\end{proof}
+
+\noindent\textbf{Remark (Why scalar token counters fail).} A naive scalar token counter $V_w(t) - V_w(t_0)$ violates Theorem~\ref{thm:invariance}(a) in two ways: it over-counts repeated turns by active whale sessions during $[t_0, t]$ (causing false expirations) and under-counts hit-promoted blocks of other sessions. Maintaining $D_w^{\mathrm{sh}}$ via a timestamp-indexed Fenwick tree or an augmented AVL tree computes~\eqref{eq:stack_dist} in $O(\log N)$ time per operation (Section~\ref{sec:design}).
+
+\subsection{Observability under Chunked Prefill}
+\label{sec:thm2}
+
+On real LLM engines with continuous batching and chunked prefill (e.g., vLLM V1), client-observed TTFT decomposes as
+\begin{equation}
+\label{eq:ttft_decomp}
+\begin{gathered}\mathrm{TTFT}_i \;=\; T_{\mathrm{iso}}(U_i, a_i) \;+\; Q_{\mathrm{unobs}, i} \;+\; \varepsilon_i,
+    \\ Q_{\mathrm{unobs}, i} \ge 0,\quad \varepsilon_i \sim \mathcal{N}(0, \sigma_w^2),\end{gathered}\end{equation}
+where $T_{\mathrm{iso}}(U_i, a_i) = \alpha_w + \beta_w U_i + \eta_w a_i$ is isolated prefill latency for $U_i = L_i - H_i^{\mathrm{hit}}$ uncached tokens under $a_i$ active decodes, and $Q_{\mathrm{unobs}, i} \ge 0$ captures unobserved queueing, KV-admission backpressure, or chunked-prefill co-batching stretch.
+
+\begin{theorem}[One-Sided TTFT Soundness and Redescending Robust MLE]
+\label{thm:observability}
+Under the TTFT model~\eqref{eq:ttft_decomp} with warm-cold separation $\mathrm{SNR}_i = \beta_w H_i / \sigma_w$:
+\begin{enumerate}
+    \item[\textnormal{(a)}] \textbf{(Co-Batching Phantom-Hit Failure of FCFS Subtraction)} Suppose two cold requests $r_1, r_2$ co-batch their chunked prefills on replica $w$ and emit their first tokens within one decode/prefill step $\Delta_{\mathrm{step}}$. Then FCFS wait subtraction $\hat{S}_2 = \mathrm{TTFT}_2 - \max(0, t_{\mathrm{first},1} - t_{\mathrm{arr},2}) = t_{\mathrm{first},2} - t_{\mathrm{first},1} \le \Delta_{\mathrm{step}}$ yields a false-positive hit whenever $\Delta_{\mathrm{step}} < \alpha_w + \beta_w(L_2 - H_2/2)$, regardless of how large $\mathrm{SNR}_2$ is.
+    \item[\textnormal{(b)}] \textbf{(One-Sided Raw-TTFT Soundness \& Overlap Censoring Frontier)} Using raw $\mathrm{TTFT}_i$ with no wait subtraction, the fast-hit rule $\mathrm{TTFT}_i \le T_{\mathrm{iso}}(L_i - H_i, a_i) + z\sigma_w$ satisfies, uniformly over \emph{all} non-negative distributions of $Q_{\mathrm{unobs}, i} \ge 0$,
+    \begin{equation}
+    \label{eq:onesided_fpr}
+\begin{gathered}\mathbb{P}\!\left(\textnormal{declare hit} \;\mid\; U_i = L_i,\; Q_{\mathrm{unobs}, i} \ge 0\right)
+        \\\;\le\; \Phi\!\left(z - \mathrm{SNR}_i\right),\end{gathered}\end{equation}
+    where $\Phi$ is the standard normal CDF. Conversely, declaring a miss from slow raw $\mathrm{TTFT}_i$ is unconfounded only when $Q_{\mathrm{unobs}, i} = 0$ (prefill-overlap isolation). Under Poisson arrivals of rate $\lambda_w$ and mean isolated prefill duration $\bar{T}_p$, the fraction of overlap-free returns decays as $e^{-2\lambda_w \bar{T}_p}$, whereas standard API \texttt{cached\_tokens} feedback (\textnormal{\textsc{FluxLease-API}}) has zero dependence on $Q_{\mathrm{unobs}, i}$ and retains $100\%$ label coverage at all loads.
+    \item[\textnormal{(c)}] {\raggedright\textbf{(Bounded Redescending Influence of $\epsilon$-Contaminated Logistic MLE)}\par}\noindent Consider estimating $C_w$ via the $\epsilon$-contaminated logistic survival likelihood $p_\epsilon(d; c, s) = (1 - 2\epsilon)\,\sigma((c - d)/s) + \epsilon$ with $\epsilon \in (0, \tfrac{1}{2})$ and scale $s > 0$. For any observation $(d_i, y_i) \in \mathbb{R}_+ \times [0, 1]$, the score function $\psi_\epsilon(c; d_i, y_i) = \frac{\partial}{\partial c}\bigl[y_i \log p_\epsilon + (1 - y_i)\log(1 - p_\epsilon)\bigr]$ is uniformly bounded and redescending:
+    \begin{equation}
+    \label{eq:redescending}
+\begin{gathered}\sup_{d_i, y_i} |\psi_\epsilon(c; d_i, y_i)| \;\le\; \frac{1 - 2\epsilon}{4s\,\epsilon(1 - \epsilon)},
+        \\
+        \lim_{|d_i - c|/s \to \infty} |\psi_\epsilon(c; d_i, y_i)| \;=\; 0.\end{gathered}\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (a) follows immediately from substituting $t_{\mathrm{first},2} - t_{\mathrm{arr},2} - (t_{\mathrm{first},1} - t_{\mathrm{arr},2}) = t_{\mathrm{first},2} - t_{\mathrm{first},1} \le \Delta_{\mathrm{step}}$.
+
+For part (b), under a full cold miss ($U_i = L_i$), $T_{\mathrm{iso}}(L_i, a_i) = T_{\mathrm{iso}}(L_i - H_i, a_i) + \beta_w H_i$. Therefore,
+\[
+\begin{aligned}&\mathbb{P}\!\left(\mathrm{TTFT}_i \le T_{\mathrm{iso}}(L_i - H_i, a_i) + z\sigma_w\right)\\
+&= \mathbb{P}\!\left(\varepsilon_i + Q_{\mathrm{unobs}, i} \le z\sigma_w - \beta_w H_i\right)\\
+&\le \mathbb{P}\!\left(\varepsilon_i \le z\sigma_w - \beta_w H_i\right)\\
+&= \Phi(z - \mathrm{SNR}_i),\end{aligned}
+\]
+where the inequality holds because $Q_{\mathrm{unobs}, i} \ge 0$ almost surely. For Poisson arrivals at rate $\lambda_w$, a request with prefill duration $\bar{T}_p$ suffers no overlap with either a preceding prefill still active at arrival or a subsequent arrival during its prefill with probability $e^{-\lambda_w \bar{T}_p} \cdot e^{-\lambda_w \bar{T}_p} = e^{-2\lambda_w \bar{T}_p}$.
+
+For part (c), let $u = (c - d_i)/s$, $g = \sigma(u)$, and $p = (1 - 2\epsilon)g + \epsilon \in (\epsilon, 1 - \epsilon)$. Since $\partial p/\partial c = \frac{1 - 2\epsilon}{s} g(1 - g)$, differentiating the log-likelihood gives
+\[
+    \psi_\epsilon(c; d_i, y_i) \;=\; \frac{(1 - 2\epsilon)\,g(1 - g)}{s\,p(1 - p)}\,(y_i - p).
+\]
+Using $|y_i - p| \le 1$, $g(1 - g) \le \tfrac{1}{4}$, and $p(1 - p) \ge \epsilon(1 - \epsilon)$ yields the uniform bound $|\psi_\epsilon| \le \frac{1 - 2\epsilon}{4s\,\epsilon(1 - \epsilon)}$. Moreover, as $|u| \to \infty$, $g(1 - g) = O(e^{-|u|})$ while $p(1 - p) \to \epsilon(1 - \epsilon) > 0$, proving $\lim_{|u|\to\infty} |\psi_\epsilon| = 0$. In contrast, uncontaminated logistic regression ($\epsilon = 0$) has $|\psi_0| = \frac{1}{s}|y_i - g| \to \frac{1}{s}$ for a corrupted distant outlier, and hard interval clamping has unbounded influence.
+\end{proof}
+
+\subsection{Stability and Migration Costs}
+\label{sec:thm3}
+
+Let $\hat{S}_{w^*}=p_\epsilon(D_{w^*}^{\mathrm{sh}}; \hat{C}_{w^*}, \hat{k}_{w^*})$ denote estimated survival. Given gateway-tracked work $\hat{W}_w$, \textsc{FluxLease} routes a returning turn of session $s$ with reusable prefix $H_s$ to its leased replica $w^*$ if and only if
+\begin{equation}
+\label{eq:marginal_gate}
+\begin{gathered}\hat{S}_{w^*} \cdot \hat{\beta}_{w^*} H_s \;>\; \gamma \left(\hat{W}_{w^*} - \min_{j \in \mathcal{W}} \hat{W}_j\right)
+    \\\quad\text{and}\quad H_s \ge H_{\min},\end{gathered}\end{equation}
+and otherwise migrates to $w_{\min} = \arg\min_{j \in \mathcal{W}} \hat{W}_j$.
+
+\begin{theorem}[Cluster Stability, Whale Tail Bound, and Competitive Regret]
+\label{thm:routing}
+Consider $K$ homogeneous replicas with prefill cost $\beta$ per uncached token, prompt length $L$, reusable prefix fraction $\theta = H/L \in [0, 1)$ on returning turns, and aggregate arrival rate $\Lambda$.
+\begin{enumerate}
+    \item[\textnormal{(a)}] \textbf{(Stability-Region Expansion)} Under stateless load balancing (RR, P2C, or JSQ), a returning turn hits its previous replica with probability $1/K$, so prefill stability requires $\Lambda < \Lambda_{\max}^{\mathrm{stateless}} = \frac{K}{\beta L (1 - \theta/K)}$. Under cache-local routing when the active working set fits within $\sum_{w=1}^K C_w$, stability holds up to $\Lambda_{\max}^{\mathrm{local}} = \frac{K}{\beta L (1 - \theta)}$, expanding maximum sustainable prefill arrival rate by factor
+    \begin{equation}
+    \label{eq:stability_gain}
+        \frac{\Lambda_{\max}^{\mathrm{local}}}{\Lambda_{\max}^{\mathrm{stateless}}} \;=\; \frac{1 - \theta/K}{1 - \theta}.
+    \end{equation}
+    \item[\textnormal{(b)}] {\raggedright\textbf{(Bounded Whale Excess Delay \& 2-Competitive Migration)}\par}\noindent Suppose $M$ concurrent whale sessions are initially placed on replica $w^*$. Under static session affinity, the peak queue differential $\hat{W}_{w^*} - \hat{W}_{\min}$ grows as $\Omega(M \beta L(1 - \theta))$, unbounded in $M$. Under~\eqref{eq:marginal_gate}, every returning turn kept on $w^*$ incurs excess predicted queue wait strictly bounded by
+    \begin{equation}
+    \label{eq:whale_bound}
+        \hat{W}_{w^*} - \min_{j \in \mathcal{W}} \hat{W}_j \;<\; \frac{\hat{\beta}_{w^*} H_s}{\gamma}.
+    \end{equation}
+    Furthermore, for a single session facing an adversarial sequence of discrete excess queue delays $\{q_t\}_{t \ge 1}$ on its warm replica against cold-migration recompute cost $R = \beta H_s$, a threshold policy that migrates \emph{before} executing the first turn $t^*$ where cumulative excess queue delay $\sum_{j=1}^{t^*} q_j$ would reach or exceed $R$ achieves a strict $2$-competitive cost ratio against an offline clairvoyant oracle, whereas both static affinity and stateless load balancing have unbounded competitive ratios.
+    \item[\textnormal{(c)}] \textbf{(Exact Negative-Control Collapse)} Whenever $H_s < H_{\min}$ (including single-turn or non-reusable workloads with $H_s = 0$) or $\hat{S}_{w^*} = 0$, the gate~\eqref{eq:marginal_gate} fails unconditionally and \textnormal{\textsc{FluxLease}} routes identically to $\mathrm{JSQ\text{-}Work}$ ($w_{\min}$), incurring zero asymptotic latency regression.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (a) follows by equating mean offered prefill work per second $\Lambda \cdot \beta \mathbb{E}[U]$ to aggregate cluster prefill capacity $K$: stateless routing yields $\mathbb{E}[U] = L(1 - \frac{1}{K}\theta)$ while local routing yields $\mathbb{E}[U] = L(1 - \theta)$, giving~\eqref{eq:stability_gain}.
+
+For part (b), the instantaneous bound~\eqref{eq:whale_bound} is immediate from~\eqref{eq:marginal_gate} since $\hat{S}_{w^*} \le 1$. For the adversarial migration sequence with recompute cost $R = \beta H_s$ and discrete excess queue delays $q_1, \dots, q_T \ge 0$, let $Q_{\mathrm{tot}} = \sum_{t=1}^T q_t$. An offline clairvoyant oracle pays $\mathrm{OPT} = \min(Q_{\mathrm{tot}}, R)$ (either staying on $w^*$ for cost $Q_{\mathrm{tot}}$ or migrating on turn 1 for cost $R$). Under the ski-rental threshold~\cite{karlin1988competitive} that migrates \emph{before} executing the first turn $t^*$ with $\sum_{j=1}^{t^*} q_j \ge R$: if $Q_{\mathrm{tot}} < R$, the online policy never migrates and pays $Q_{\mathrm{tot}} = \mathrm{OPT}$; if $Q_{\mathrm{tot}} \ge R$, then $\mathrm{OPT} = R$ and the policy has paid strictly less than $R$ on turns $1, \dots, t^* - 1$ before paying $R$ to migrate on turn $t^*$, for total cost $\sum_{j=1}^{t^*-1} q_j + R < 2R = 2\,\mathrm{OPT}$. Under static affinity, cost ratio is $Q_{\mathrm{tot}}/\min(Q_{\mathrm{tot}}, R) \to \infty$ as $Q_{\mathrm{tot}} \to \infty$; under stateless load balancing, migrating on turn 1 when $Q_{\mathrm{tot}} \to 0^+$ yields $R / Q_{\mathrm{tot}} \to \infty$.
+
+Part (c) is immediate from the conjunction $H_s \ge H_{\min}$ and $\hat{S}_{w^*} \hat{\beta}_{w^*} H_s > \gamma(\hat{W}_{w^*} - \hat{W}_{\min}) \ge 0$.
+\end{proof}

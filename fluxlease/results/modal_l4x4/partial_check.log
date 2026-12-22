@@ -1,0 +1,10 @@
+✓ Initialized. View run at 
+https://modal.com/apps/lootcopper/main/ap-IViNmNDNGCot45BOodNoFY
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/pranay/.t3/projects/research-paper/fluxlease/scripts/verify_l4x4.py
+└── 🔨 Created function verify.
+{'runs': 19, 'requests': 9312, 'events': 27936, 'complete': False, 'capacities': [32928, 32928, 82544, 82544], 'status': 'passed'}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/lootcopper/main/ap-IViNmNDNGCot45BOodNoFY

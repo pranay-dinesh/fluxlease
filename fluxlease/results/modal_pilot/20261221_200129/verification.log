@@ -1,0 +1,15 @@
+Calibration 0 {'mean': 639.5739996249929, 'p50': 641.1130684999904, 'p95': 644.6374034499854, 'p99': 644.8175086899869} {'mean': 97.7475638749965, 'p50': 97.6469130000055, 'p95': 98.7860266999931, 'p99': 99.00766853999045} 158.64310193190585
+Calibration 1 {'mean': 655.019235000001, 'p50': 655.9475189999944, 'p95': 664.8515610000103, 'p99': 665.5110226000098} {'mean': 99.19001075000367, 'p50': 98.96691599999485, 'p95': 101.3234761499973, 'p99': 102.07033443000114} 92.66487222428276
+jsq_work [137, 119] Prom vs usage hits 436832.0 436832 queries 907328.0 826176 hit % 48.14488255625309
+static_affinity [148, 108] Prom vs usage hits 652384.0 652384 queries 826176.0 826176 hit % 78.9642884809048
+wall_clock_lease_1500ms [125, 131] Prom vs usage hits 537504.0 537504 queries 826176.0 826176 hit % 65.05926098071113
+fluxlease [126, 130] Prom vs usage hits 635632.0 611104 queries 854976.0 826176 hit % 74.34501085410585
+observations 193 174 censored 1 skipped [15, 3]
+actual hits 190 of 193
+actual hits 171 of 174
+detector {'same_worker': 193, 'usable': 174, 'true_positive': 170, 'predicted_hits': 172, 'actual_hits': 171, 'precision': 0.9883720930232558, 'recall': 0.9941520467836257} models [{'coefs': [39.37576745457419, 296.0173784380496, 17.165827295752308], 'sigma': 156.58060828994127, 'samples': 13}, {'coefs': [55.11542246236109, 291.2236421140412, 10.347159133857588], 'sigma': 152.62104207177583, 'samples': 11}] C_hat [42153.06504160413, 64116.031679301836] updates [79, 95]
+Timing, trace, and split checks passed
+{'policy': 'jsq_work', 'num_preemptions': 0, 'prefix_cache_queries': 907328, 'prefix_cache_hits': 436832, 'prompt_tokens': 826176, 'generation_tokens': 12288, 'usage_cached_tokens': 436832, 'usage_hit_pct': 52.873963901154234, 'query_excess': 81152}
+{'policy': 'static_affinity', 'num_preemptions': 0, 'prefix_cache_queries': 826176, 'prefix_cache_hits': 652384, 'prompt_tokens': 826176, 'generation_tokens': 12288, 'usage_cached_tokens': 652384, 'usage_hit_pct': 78.9642884809048, 'query_excess': 0}
+{'policy': 'wall_clock_lease_1500ms', 'num_preemptions': 0, 'prefix_cache_queries': 826176, 'prefix_cache_hits': 537504, 'prompt_tokens': 826176, 'generation_tokens': 12288, 'usage_cached_tokens': 537504, 'usage_hit_pct': 65.05926098071113, 'query_excess': 0}
+{'policy': 'fluxlease', 'num_preemptions': 0, 'prefix_cache_queries': 854976, 'prefix_cache_hits': 635632, 'prompt_tokens': 826176, 'generation_tokens': 12288, 'usage_cached_tokens': 611104, 'usage_hit_pct': 73.96777442094663, 'query_excess': 28800}

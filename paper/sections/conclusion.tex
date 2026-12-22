@@ -1,0 +1,6 @@
+\section{Conclusion}
+
+A strictly black-box gateway can recover much of the benefit of cache-aware cluster routing without modifying serving engines by measuring cache age in distinct intervening tokens rather than wall-clock seconds and gating affinity against predicted queue excess. On four asymmetric NVIDIA L4 GPUs running vLLM, standard API \texttt{cached\_tokens} feedback resolved the miss-censoring blind spot of raw TTFT timing, cut p99 TTFT by \flapiTail\% against Ray-style affinity and \flstaticTail\% against static pinning, and identified unknown per-GPU KV capacities within \fluFit\% MAPE, while our zero-allocation Rust router kept dispatch latency below a microsecond through \flsubN{} sessions. At the same time, static pinning remains competitive on mean completion latency when cache pressure is modest, and sudden capacity shrinks under heavy load still favor engine-level visibility—making the choice between black-box leasing and white-box telemetry a concrete engineering tradeoff.
+
+\paragraph{Code and Artifacts.}
+All Python simulation harnesses, live Modal vLLM scripts, the Rust router and microbenchmark, archived run summaries, and the automated figure and table scripts are available at \url{https://github.com/pranay-dinesh/fluxlease}.

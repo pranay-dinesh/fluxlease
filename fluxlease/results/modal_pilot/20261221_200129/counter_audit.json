@@ -1,0 +1,46 @@
+[
+  {
+    "policy": "jsq_work",
+    "num_preemptions": 0,
+    "prefix_cache_queries": 907328,
+    "prefix_cache_hits": 436832,
+    "prompt_tokens": 826176,
+    "generation_tokens": 12288,
+    "usage_cached_tokens": 436832,
+    "usage_hit_pct": 52.873963901154234,
+    "query_excess": 81152
+  },
+  {
+    "policy": "static_affinity",
+    "num_preemptions": 0,
+    "prefix_cache_queries": 826176,
+    "prefix_cache_hits": 652384,
+    "prompt_tokens": 826176,
+    "generation_tokens": 12288,
+    "usage_cached_tokens": 652384,
+    "usage_hit_pct": 78.9642884809048,
+    "query_excess": 0
+  },
+  {
+    "policy": "wall_clock_lease_1500ms",
+    "num_preemptions": 0,
+    "prefix_cache_queries": 826176,
+    "prefix_cache_hits": 537504,
+    "prompt_tokens": 826176,
+    "generation_tokens": 12288,
+    "usage_cached_tokens": 537504,
+    "usage_hit_pct": 65.05926098071113,
+    "query_excess": 0
+  },
+  {
+    "policy": "fluxlease",
+    "num_preemptions": 0,
+    "prefix_cache_queries": 854976,
+    "prefix_cache_hits": 635632,
+    "prompt_tokens": 826176,
+    "generation_tokens": 12288,
+    "usage_cached_tokens": 611104,
+    "usage_hit_pct": 73.96777442094663,
+    "query_excess": 28800
+  }
+]

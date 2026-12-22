@@ -1,0 +1,12 @@
+\begin{table*}[t]
+\caption{Four-worker results, mean $\pm$ SD across paired seeds above the rule and a separate single-turn control below. Latencies and session span are in ms. Hit is the share of completed prompt tokens cached (\%). Final and online are capacity MAPE (\%). No capacity estimates are scored on the control.}
+\label{tab:live}
+\tabdata{l4x4}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_capacity_trajectory.pdf}
+\caption{Estimated KV capacity at dispatch, averaged across \flseeds{} paired seeds. Samples start at dispatch index zero and include every 32nd index and the last request. Dashed lines mark startup capacities of \fllow{} tokens for W0 and W1 and \flhigh{} for W2 and W3.}
+\label{fig:capacity}
+\end{figure*}

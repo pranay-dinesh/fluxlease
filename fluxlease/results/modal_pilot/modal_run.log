@@ -1,0 +1,21 @@
+✓ Initialized. View run at 
+https://modal.com/apps/lootcopper/main/ap-JU3hV4ZcC5CGwf9GIcYwnZ
+Building image im-KmgLKw3zt0UG7FZHsFjRyu
+
+=> Step 0: FROM base
+
+=> Step 1: ENV HF_XET_HIGH_PERFORMANCE=1
+
+=> Step 2: ENV VLLM_LOG_STATS_INTERVAL=1
+
+=> Step 3: ENV PYTHONPATH=/root/fluxlease/src
+Saving image...
+Image saved, took 1.82s
+
+Built image im-KmgLKw3zt0UG7FZHsFjRyu in 9.53s
+
+
+Stopping app - uncaught exception raised locally: InvalidError('Please add a payment method to use L4 GPU functions.').
+╭─ Error ──────────────────────────────────────────────────────────────────────╮
+│ Please add a payment method to use L4 GPU functions.                         │
+╰──────────────────────────────────────────────────────────────────────────────╯

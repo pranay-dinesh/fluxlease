@@ -1,0 +1,38 @@
+# Nested reference repository and internal notes
+locality/
+RESEARCH_PLAN.md
+
+# Python & Rust build artifacts
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+*.pyc
+*.pyo
+.venv/
+fluxlease-rs/target/
+*.egg-info/
+
+# macOS / editor files
+.DS_Store
+.vscode/
+
+# Large regenerable raw logs / traces (keep all archived summaries & per-request JSON needed to reproduce paper exhibits)
+fluxlease/results/**/*trace.json
+fluxlease/results/**/*.prom
+fluxlease/results/**/excluded_control_attempt/
+fluxlease/results/modal_l4x4/20261221_225210/
+fluxlease/results/**/worker_*.log
+fluxlease/results/**/retry_worker_*.log
+fluxlease/results/modal_pilot/modal_retry.log
+fluxlease/results/modal_pilot/*/preflight/
+fluxlease/results/week1_falsification.json
+fluxlease/results/week1_v2_falsification.json
+
+# LaTeX intermediates
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk

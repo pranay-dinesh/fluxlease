@@ -1,0 +1,20 @@
+KV startup [32928, 82544] ratio 2.506802721088435
+Session starts per phase [3, 11, 3, 19, 2, 16]
+jsq_work migrations 84 preemptions 0 same-worker misses [22, 0] usage minus Prometheus hit tokens -9392.0
+static_affinity migrations 0 preemptions 1 same-worker misses [54, 0] usage minus Prometheus hit tokens -161808.0
+ray_prefix_affinity migrations 34 preemptions 0 same-worker misses [20, 0] usage minus Prometheus hit tokens -56816.0
+wall_clock_lease_1500ms migrations 47 preemptions 0 same-worker misses [20, 0] usage minus Prometheus hit tokens -25536.0
+fluxlease_ttft migrations 25 preemptions 0 same-worker misses [19, 0] usage minus Prometheus hit tokens -26224.0
+fluxlease_ttft censor reasons {'overlap': 57, 'pressure': 2} label counts {'true_positive': 149, 'true_negative': 1}
+W 0 returns 74 overlaps 35 accepted misses 1 max distance 62128
+W 1 returns 135 overlaps 73 accepted misses 0 max distance 67840
+fluxlease_api migrations 25 preemptions 0 same-worker misses [14, 4] usage minus Prometheus hit tokens -26400.0
+fluxlease_api censor reasons {} label counts {'true_positive': 191, 'true_negative': 18}
+W 0 returns 87 overlaps 42 accepted misses 14 max distance 51168
+W 1 returns 122 overlaps 75 accepted misses 4 max distance 73808
+.Fixed fluxlease_ttft events, ttft feedback, updates [41, 109], C_hat [31798.507601920002, 68545.57268591302], final error 10.19%
+Fixed fluxlease_ttft events, api_usage feedback, updates [74, 135], C_hat [32390.67982367347, 71913.68648145454], final error 7.26%
+Fixed fluxlease_api events, ttft feedback, updates [50, 93], C_hat [42262.45197824, 79047.31463680002], final error 16.29%
+Fixed fluxlease_api events, api_usage feedback, updates [87, 122], C_hat [32178.957082122448, 78401.634304], final error 3.65%
+.
+2 passed in 0.39s

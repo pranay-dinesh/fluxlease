@@ -1,0 +1,45 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/lootcopper/main/ap-w41hlXCT22mYV08FN71fon
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/pranay/.t3/projects/research-paper/fluxlease/scripts/modal_vllm_fluxl
+│   ease_l4x4.py
+├── 🔨 Created mount 
+│   /Users/pranay/.t3/projects/research-paper/fluxlease/scripts/modal_vllm_fluxl
+│   ease_asymmetric.py
+├── 🔨 Created mount 
+│   /Users/pranay/.t3/projects/research-paper/fluxlease/scripts/modal_vllm_fluxl
+│   ease_pilot.py
+├── 🔨 Created mount 
+│   /Users/pranay/.t3/projects/research-paper/fluxlease/src/fluxlease
+└── 🔨 Created function Benchmark.*.
+/Users/pranay/.t3/projects/research-paper/fluxlease/results/modal_l4x4/20261221_225210
+0, GPU-ed28344c-7114-dedb-2e9d-acc25cc03c51, NVIDIA L4, 23034 MiB
+1, GPU-1bd9e648-4fea-b0d3-5ae9-41f7c93206ed, NVIDIA L4, 23034 MiB
+2, GPU-63c95cd6-1e2b-143c-166a-aaca1bba355b, NVIDIA L4, 23034 MiB
+3, GPU-7c7baacc-c45e-cef0-6291-ca5e2df7c26a, NVIDIA L4, 23034 MiB
+
+Startup 0 ['', '', '', '']
+Startup 10 ["886] Asynchronous scheduling is enabled.\n(APIServer pid=6) INFO 12-22 05:52:43 [kernel.py:212] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])\n", "886] Asynchronous scheduling is enabled.\n(APIServer pid=7) INFO 12-22 05:52:43 [kernel.py:212] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])\n", "886] Asynchronous scheduling is enabled.\n(APIServer pid=8) INFO 12-22 05:52:43 [kernel.py:212] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])\n", "886] Asynchronous scheduling is enabled.\n(APIServer pid=9) INFO 12-22 05:52:43 [kernel.py:212] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])\n"]
+Startup 20 ['ngineCore pid=63) INFO 12-22 05:53:16 [default_loader.py:397] Loading weights took 6.07 seconds\n(EngineCore pid=63) INFO 12-22 05:53:17 [gpu_model_runner.py:4959] Model loading took 14.29 GiB memory and 7.490564 seconds\n', 'ngineCore pid=56) INFO 12-22 05:53:16 [default_loader.py:397] Loading weights took 5.89 seconds\n(EngineCore pid=56) INFO 12-22 05:53:17 [gpu_model_runner.py:4959] Model loading took 14.29 GiB memory and 7.511743 seconds\n', 'ngineCore pid=77) INFO 12-22 05:53:16 [default_loader.py:397] Loading weights took 5.66 seconds\n(EngineCore pid=77) INFO 12-22 05:53:17 [gpu_model_runner.py:4959] Model loading took 14.29 GiB memory and 7.492708 seconds\n', 'ngineCore pid=76) INFO 12-22 05:53:16 [default_loader.py:397] Loading weights took 6.29 seconds\n(EngineCore pid=76) INFO 12-22 05:53:17 [gpu_model_runner.py:4959] Model loading took 14.29 GiB memory and 7.497444 seconds\n']
+Startup 30 ['23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=63) INFO 12-22 05:53:24 [monitor.py:53] torch.compile took 6.99 s in total\n(EngineCore pid=63) INFO 12-22 05:53:24 [monitor.py:81] Initial profiling/warmup run took 0.26 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=56) INFO 12-22 05:53:24 [monitor.py:53] torch.compile took 6.97 s in total\n(EngineCore pid=56) INFO 12-22 05:53:24 [monitor.py:81] Initial profiling/warmup run took 0.26 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=77) INFO 12-22 05:53:24 [monitor.py:53] torch.compile took 6.99 s in total\n(EngineCore pid=77) INFO 12-22 05:53:24 [monitor.py:81] Initial profiling/warmup run took 0.26 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=76) INFO 12-22 05:53:24 [monitor.py:53] torch.compile took 6.99 s in total\n(EngineCore pid=76) INFO 12-22 05:53:24 [monitor.py:81] Initial profiling/warmup run took 0.26 s\n']
+Startup 40 ['23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=63) INFO 12-22 05:53:24 [monitor.py:53] torch.compile took 6.99 s in total\n(EngineCore pid=63) INFO 12-22 05:53:24 [monitor.py:81] Initial profiling/warmup run took 0.26 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=56) INFO 12-22 05:53:24 [monitor.py:53] torch.compile took 6.97 s in total\n(EngineCore pid=56) INFO 12-22 05:53:24 [monitor.py:81] Initial profiling/warmup run took 0.26 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=77) INFO 12-22 05:53:24 [monitor.py:53] torch.compile took 6.99 s in total\n(EngineCore pid=77) INFO 12-22 05:53:24 [monitor.py:81] Initial profiling/warmup run took 0.26 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=76) INFO 12-22 05:53:24 [monitor.py:53] torch.compile took 6.99 s in total\n(EngineCore pid=76) INFO 12-22 05:53:24 [monitor.py:81] Initial profiling/warmup run took 0.26 s\n']
+Startup 50 ['23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=63) INFO 12-22 05:53:24 [monitor.py:53] torch.compile took 6.99 s in total\n(EngineCore pid=63) INFO 12-22 05:53:24 [monitor.py:81] Initial profiling/warmup run took 0.26 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=56) INFO 12-22 05:53:24 [monitor.py:53] torch.compile took 6.97 s in total\n(EngineCore pid=56) INFO 12-22 05:53:24 [monitor.py:81] Initial profiling/warmup run took 0.26 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=77) INFO 12-22 05:53:24 [monitor.py:53] torch.compile took 6.99 s in total\n(EngineCore pid=77) INFO 12-22 05:53:24 [monitor.py:81] Initial profiling/warmup run took 0.26 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=76) INFO 12-22 05:53:24 [monitor.py:53] torch.compile took 6.99 s in total\n(EngineCore pid=76) INFO 12-22 05:53:24 [monitor.py:81] Initial profiling/warmup run took 0.26 s\n']
+Startup 60 ['23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=63) INFO 12-22 05:53:24 [monitor.py:53] torch.compile took 6.99 s in total\n(EngineCore pid=63) INFO 12-22 05:53:24 [monitor.py:81] Initial profiling/warmup run took 0.26 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=56) INFO 12-22 05:53:24 [monitor.py:53] torch.compile took 6.97 s in total\n(EngineCore pid=56) INFO 12-22 05:53:24 [monitor.py:81] Initial profiling/warmup run took 0.26 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=77) INFO 12-22 05:53:24 [monitor.py:53] torch.compile took 6.99 s in total\n(EngineCore pid=77) INFO 12-22 05:53:24 [monitor.py:81] Initial profiling/warmup run took 0.26 s\n', '23151a78874cf5e0/rank_0_0/model\n(EngineCore pid=76) INFO 12-22 05:53:24 [monitor.py:53] torch.compile took 6.99 s in total\n(EngineCore pid=76) INFO 12-22 05:53:24 [monitor.py:81] Initial profiling/warmup run took 0.26 s\n']
+Startup KV capacities [32928, 32928, 82544, 82544]
+Calibration 0 {'mean': 641.601568249996, 'p50': 644.3938319999916, 'p95': 647.647580899995, 'p99': 648.51469218} {'mean': 99.7993511249966, 'p50': 99.80055249999964, 'p95': 101.59863415000814, 'p99': 102.02117963000887}
+Calibration 1 {'mean': 628.8868337499913, 'p50': 629.6229964999895, 'p95': 632.3444453499902, 'p99': 633.1975154699884} {'mean': 98.77621812499982, 'p50': 98.41457800000342, 'p95': 99.94217159998726, 'p99': 100.01565591999139}
+Calibration 2 {'mean': 623.9408366249961, 'p50': 624.6782589999924, 'p95': 628.1320187500029, 'p99': 628.6677301500123} {'mean': 97.75977174999895, 'p50': 97.83950249999407, 'p95': 98.31928920001047, 'p99': 98.33219384001183}
+Calibration 3 {'mean': 637.386223749992, 'p50': 639.5589489999907, 'p95': 644.401456799983, 'p99': 644.4886969599793} {'mean': 103.74153987499923, 'p50': 98.15844700000298, 'p95': 127.83890269999884, 'p99': 140.15168934000002}
+Starting control_1001_jsq_work
+Completed control_1001_jsq_work 32167.415143999988 {'mean': 895.9042981874989, 'p50': 832.2103249999909, 'p95': 1381.4816970000047, 'p99': 1696.5594088499874}
+control_1001_jsq_work 32167.415143999988 {'mean': 895.9042981874989, 'p50': 832.2103249999909, 'p95': 1381.4816970000047, 'p99': 1696.5594088499874}
+Starting control_1001_fluxlease_ttft
+Completed control_1001_fluxlease_ttft 32118.91788700001 {'mean': 922.2067381145807, 'p50': 851.2690855000073, 'p95': 1362.6351674999937, 'p99': 1568.880034549993}
+control_1001_fluxlease_ttft 32118.91788700001 {'mean': 922.2067381145807, 'p50': 851.2690855000073, 'p95': 1362.6351674999937, 'p99': 1568.880034549993}
+Starting control_1001_fluxlease_api
+Completed control_1001_fluxlease_api 32105.12997699999 {'mean': 895.5433109687524, 'p50': 836.2381850000129, 'p95': 1312.6832965000121, 'p99': 1370.3153834500001}
+control_1001_fluxlease_api 32105.12997699999 {'mean': 895.5433109687524, 'p50': 836.2381850000129, 'p95': 1312.6832965000121, 'p99': 1370.3153834500001}
+✓ App completed. View run at 
+https://modal.com/apps/lootcopper/main/ap-w41hlXCT22mYV08FN71fon

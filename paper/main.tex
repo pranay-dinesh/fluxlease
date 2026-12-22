@@ -1,0 +1,71 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[letterpaper,hmargin=0.75in,vmargin=0.90in,columnsep=0.33in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+% newtxtext enables verbose font-load tracing in XeTeX.
+\ifdefined\XeTeXtracingfonts\XeTeXtracingfonts=0\fi
+\usepackage{booktabs,graphicx,microtype,titlesec,balance,placeins}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\titlespacing*{\paragraph}{0pt}{6pt plus 1pt minus 1pt}{0.5em}
+\ifdefined\XeTeXdefaultencoding\XeTeXdefaultencoding "iso-8859-1"\fi
+\usepackage{algorithm}
+\ifdefined\XeTeXdefaultencoding\XeTeXdefaultencoding "utf-8"\fi
+\usepackage{algpseudocode,xcolor}
+\usepackage[font=small,labelfont=bf,labelsep=colon]{caption}
+\usepackage{xurl}
+\definecolor{link}{HTML}{005D87}
+\usepackage[colorlinks=true,allcolors=link,pdfauthor={Pranay Dinesh},pdftitle={FluxLease: Black-Box Virtual-Clock Locality Leases for Multi-Turn Agent LLM Serving}]{hyperref}
+\usepackage[capitalize,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}
+\crefname{algorithm}{Algorithm}{Algorithms}
+\input{generated/facts}
+\newcommand{\flux}{\textsc{FluxLease}}
+\captionsetup[table]{position=top}
+\setlength{\jot}{5pt}
+\linespread{1.015}
+\frenchspacing
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\emergencystretch}{2em}
+\hyphenation{Agent-Serve-Sim Flux-Lease}
+
+\newcommand{\tabdata}[1]{%
+  \par\centering\footnotesize
+  \setlength{\tabcolsep}{4.5pt}%
+  \renewcommand{\arraystretch}{1.12}%
+  \input{generated/table_#1}\par}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.7}
+\renewcommand{\dbltopfraction}{.89}
+\renewcommand{\dblfloatpagefraction}{.72}
+\raggedbottom
+\title{\bfseries FluxLease: Black-Box Virtual-Clock Locality Leases\\for Multi-Turn Agent LLM Serving}
+\author{Pranay Dinesh\\\small\url{https://github.com/pranay-dinesh/fluxlease}}
+\date{}
+\begin{document}
+\maketitle
+% Flexible word spacing for narrow columns with inline mathematics.
+\spaceskip=0.25em plus 0.21em minus 0.08em
+\begin{abstract}
+When a multi-turn LLM agent returns from a tool call, it can skip recomputing its prompt prefix only if its request lands on a replica that still holds those key--value (KV) blocks. Existing cache-aware routers either modify the serving engine to export internal block events or fall back to fixed wall-clock sticky timers that break whenever request rates fluctuate. We present \flux{}, a black-box gateway router that tracks per-replica cache aging using distinct intervening token footprints rather than elapsed seconds, learns each replica's effective KV capacity online from client-visible feedback, and keeps a session on its previous replica only when expected prefill savings outweigh excess queue delay. Across \flseeds{} paired traces on four asymmetric NVIDIA L4 GPUs running vLLM, API-usage feedback (\texttt{cached\_tokens}) cut mean and p99 time to first token (TTFT) by \flapiMean\% and \flapiTail\% against a Ray-style affinity baseline while estimating per-GPU capacities within \fluFit\% MAPE; against static affinity, it reduced p99 TTFT by \flstaticTail\% at a \flstaticEnd\% increase in mean end-to-end latency. Comparing raw TTFT feedback against API usage on live hardware exposes a sharp observability gap: chunked-prefill co-batching invalidates naive queue subtraction, and conservative overlap censoring hides \fltMiss{} live misses. Across \flsimN{} discrete-event runs, \flux{} matches a greedy white-box reference at moderate load (\flbottom--\fltop\% gain recovery) but degrades under heavy-load capacity shocks (\flrecT--\flrecU\% recovery at \fllarge{} sessions). A zero-allocation single-threaded Rust implementation routes in under a microsecond up to \flsubN{} sessions (\flmaxTail\,$\mu$s p99 at \flmaxN{} sessions), keeping the data plane decoupled from model refits.
+\end{abstract}
+\input{sections/intro}
+\input{sections/related}
+
+\input{sections/theory}
+\input{sections/design}
+\input{sections/methodology}
+\input{sections/evaluation}
+\input{sections/limitations}
+\input{sections/conclusion}
+\bibliographystyle{plain}
+\footnotesize
+\spaceskip=0pt
+\AddToHook{cmd/thebibliography/after}{\setlength{\itemsep}{0.5pt}\setlength{\parsep}{0pt}}
+\raggedright
+\bibliography{references}
+\end{document}

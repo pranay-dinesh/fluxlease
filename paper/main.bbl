@@ -1,0 +1,138 @@
+\begin{thebibliography}{10}
+
+\bibitem{claude}
+{Anthropic}.
+\newblock Prompt caching.
+\newblock
+  \url{https://platform.claude.com/docs/en/build-with-claude/prompt-caching}.
+
+\bibitem{rayserve2026}
+{Anyscale Ray Team}.
+\newblock Ray serve {LLM}: Request routing and prefix-cache-aware routing.
+\newblock
+  \url{https://docs.ray.io/en/latest/serve/llm/user-guides/prefix-aware-routing.html},
+  2026.
+
+\bibitem{tokencake2025}
+Zhuohang Bian, Feiyang Wu, Zhuoran Li, Teng Ma, and Youwei Zhuo.
+\newblock {TokenCake}: A {KV}-cache-centric serving framework for {LLM}-based
+  multi-agent applications.
+\newblock {\em arXiv preprint arXiv:2510.18586}, 2025.
+
+\bibitem{che2002hierarchical}
+Hao Che, Ye~Tung, and Zhijun Wang.
+\newblock Hierarchical web caching systems: Modeling, design and experimental
+  results.
+\newblock {\em IEEE Journal on Selected Areas in Communications},
+  20(7):1305--1314, 2002.
+
+\bibitem{karlin1988competitive}
+Anna~R. Karlin, Mark~S. Manasse, Larry Rudolph, and Daniel~D. Sleator.
+\newblock Competitive snoopy caching.
+\newblock {\em Algorithmica}, 3(1):79--119, 1988.
+
+\bibitem{kwon2023vllm}
+Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody~Hao Yu,
+  Joseph~E. Gonzalez, Hao Zhang, and Ion Stoica.
+\newblock Efficient memory management for large language model serving with
+  {PagedAttention}.
+\newblock In {\em Proceedings of the 29th Symposium on Operating Systems
+  Principles (SOSP)}, pages 611--626, 2023.
+
+\bibitem{li2025continuum}
+Hanchen Li, Runyuan He, Qiuyang Mang, Qizheng Zhang, Huanzhi Mao, Xiaokun Chen,
+  Hangrui Zhou, Huanchen Zhang, Alvin Cheung, Joseph Gonzalez, and Ion Stoica.
+\newblock Continuum: Efficient and robust multi-turn {LLM} agent scheduling
+  with {KV} cache time-to-live.
+\newblock {\em arXiv preprint arXiv:2511.02230}, 2025.
+
+\bibitem{llmd2025}
+{llm-d Community}.
+\newblock {llm-d}: Distributed {LLM} inference with prefix-cache-aware endpoint
+  picking.
+\newblock
+  \url{https://llm-d.ai/docs/0.10/architecture/advanced/kv-management/kv-indexer},
+  2025.
+
+\bibitem{mattson1970evaluation}
+Richard~L. Mattson, Jan Gecsei, Donald~R. Slutz, and Irving~L. Traiger.
+\newblock Evaluation techniques for storage hierarchies.
+\newblock {\em IBM Systems Journal}, 9(2):78--117, 1970.
+
+\bibitem{park2026}
+Sentao Miao, Tianjiao Nie, Yuan Zhou, Song Yuan, Yuanwei Lu, and Yibo Zhu.
+\newblock Routing and cache retention for multi-turn {LLM} inference: Theory
+  and implementation.
+\newblock {\em arXiv preprint arXiv:2611.34584}, 2026.
+
+\bibitem{mitzenmacher2001power}
+Michael Mitzenmacher.
+\newblock The power of two choices in randomized load balancing.
+\newblock {\em IEEE Transactions on Parallel and Distributed Systems},
+  12(10):1094--1104, 2001.
+
+\bibitem{pan2025kvflow}
+Zaifeng Pan, Ajjkumar Patel, Zhengding Hu, Yipeng Shen, Yue Guan, Wan-Lu Li,
+  Lianhui Qin, Yida Wang, and Yufei Ding.
+\newblock {KVFlow}: Efficient prefix caching for accelerating {LLM}-based
+  multi-agent workflows.
+\newblock {\em arXiv preprint arXiv:2507.07400}, 2025.
+
+\bibitem{agentservesim2026}
+Rakibul~Hasan Rajib, Mengxin Zheng, and Qian Lou.
+\newblock {AgentServeSim}: Serving-system simulation and policy search for
+  {LLM} agent programs.
+\newblock {\em arXiv preprint arXiv:2606.09613}, 2026.
+
+\bibitem{srivatsa2024preble}
+Vikranth Srivatsa, Zijian He, Reyna Abhyankar, Dongming Li, and Yiying Zhang.
+\newblock Preble: Efficient distributed prompt scheduling for {LLM} serving.
+\newblock {\em arXiv preprint arXiv:2407.00023}, 2024.
+
+\bibitem{apc}
+{vLLM Project}.
+\newblock Automatic prefix caching.
+\newblock
+  \url{https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/}.
+
+\bibitem{wang2025kvcachewild}
+Jiahao Wang, Jinbo Han, Xingda Wei, Sijie Shen, Dingyan Zhang, Chenguang Fang,
+  Rong Chen, Wenyuan Yu, and Haibo Chen.
+\newblock {KVCache} cache in the wild: Characterizing and optimizing {KVCache}
+  cache at a large cloud provider.
+\newblock {\em arXiv preprint arXiv:2506.02634}, 2025.
+
+\bibitem{wang2024burstgpt}
+Yuxin Wang, Yuhan Chen, Zeyu Li, Xueze Kang, Yuchu Fang, Yeju Zhou, Yang Zheng,
+  Zhenheng Tang, Xin He, Rui Guo, Xin Wang, Qiang Wang, Amelie~Chi Zhou, and
+  Xiaowen Chu.
+\newblock {BurstGPT}: A real-world workload dataset to optimize {LLM} serving
+  systems.
+\newblock {\em arXiv preprint arXiv:2401.17644}, 2024.
+
+\bibitem{xiang2026servegen}
+Yuxing Xiang, Xue Li, Kun Qian, Yan Zhang, Wenyuan Yu, Ennan Zhai, Xin Jin, and
+  Jingren Zhou.
+\newblock {ServeGen}: Workload characterization and generation of large
+  language model serving in production.
+\newblock {\em arXiv preprint arXiv:2505.09999}, 2025.
+
+\bibitem{zheng2024sglang}
+Lianmin Zheng, Liangsheng Yin, Zhiqiang Xie, Chuyue Sun, Jeff Huang, Cody~Hao
+  Yu, Shiyi Cao, Christos Kozyrakis, Ion Stoica, Joseph~E. Gonzalez, Clark
+  Barrett, and Ying Sheng.
+\newblock {SGLang}: Efficient execution of structured language model programs.
+\newblock In {\em Advances in Neural Information Processing Systems (NeurIPS)},
+  2024.
+\newblock arXiv:2312.07104.
+
+\bibitem{zhong2024distserve}
+Yinmin Zhong, Shengyu Liu, Junda Chen, Jianbo Hu, Yibo Zhu, Xuanzhe Liu, Xin
+  Jin, and Hao Zhang.
+\newblock {DistServe}: Disaggregating prefill and decoding for
+  goodput-optimized large language model serving.
+\newblock In {\em 18th USENIX Symposium on Operating Systems Design and
+  Implementation (OSDI)}, pages 193--210, 2024.
+\newblock arXiv:2401.09670.
+
+\end{thebibliography}

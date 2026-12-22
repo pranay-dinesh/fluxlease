@@ -1,0 +1,276 @@
+[
+  {
+    "policy": "jsq_work",
+    "requests": 256,
+    "elapsed_ms": 157944.42163000003,
+    "ttft_ms": {
+      "mean": 881.8315822070313,
+      "p50": 824.0204685000099,
+      "p95": 2256.4495124999885,
+      "p99": 2842.3260587999926
+    },
+    "e2e_ms": {
+      "mean": 6152.548508917967,
+      "p50": 6175.856621500032,
+      "p95": 9309.472323750002,
+      "p99": 10735.59385489998
+    },
+    "makespan_ms": {
+      "mean": 42151.925426375,
+      "p50": 33030.277831499974,
+      "p95": 90180.03784090001,
+      "p99": 104279.45825190004
+    },
+    "worker_counts": [
+      137,
+      119
+    ],
+    "before": [
+      {
+        "vllm:prefix_cache_queries_total": 48336.0,
+        "vllm:prefix_cache_hits_total": 22960.0
+      },
+      {
+        "vllm:prefix_cache_queries_total": 48336.0,
+        "vllm:prefix_cache_hits_total": 22960.0
+      }
+    ],
+    "after": [
+      {
+        "vllm:prefix_cache_queries_total": 560352.0,
+        "vllm:prefix_cache_hits_total": 277328.0
+      },
+      {
+        "vllm:prefix_cache_queries_total": 443648.0,
+        "vllm:prefix_cache_hits_total": 205424.0
+      }
+    ],
+    "cache_init": "reset",
+    "true_kv_capacity_tokens": [
+      39760,
+      39760
+    ],
+    "prefix_hits": 436832.0,
+    "prefix_queries": 907328.0,
+    "prefix_hit_pct": 48.14488255625309,
+    "cold_start_hits": 0
+  },
+  {
+    "policy": "static_affinity",
+    "requests": 256,
+    "elapsed_ms": 148058.611299,
+    "ttft_ms": {
+      "mean": 457.674243507812,
+      "p50": 231.88140150003164,
+      "p95": 1372.8585429999912,
+      "p99": 2062.9318840999986
+    },
+    "e2e_ms": {
+      "mean": 4149.207908789062,
+      "p50": 3820.827143000033,
+      "p95": 6203.567044250012,
+      "p99": 6653.7969953
+    },
+    "makespan_ms": {
+      "mean": 31467.091818520836,
+      "p50": 23577.2631035,
+      "p95": 69974.81212419999,
+      "p99": 89036.10058777
+    },
+    "worker_counts": [
+      148,
+      108
+    ],
+    "before": [
+      {
+        "vllm:prefix_cache_queries_total": 561888.0,
+        "vllm:prefix_cache_hits_total": 277824.0
+      },
+      {
+        "vllm:prefix_cache_queries_total": 445184.0,
+        "vllm:prefix_cache_hits_total": 205920.0
+      }
+    ],
+    "after": [
+      {
+        "vllm:prefix_cache_queries_total": 1055328.0,
+        "vllm:prefix_cache_hits_total": 678976.0
+      },
+      {
+        "vllm:prefix_cache_queries_total": 777920.0,
+        "vllm:prefix_cache_hits_total": 457152.0
+      }
+    ],
+    "cache_init": "reset",
+    "true_kv_capacity_tokens": [
+      39760,
+      39760
+    ],
+    "prefix_hits": 652384.0,
+    "prefix_queries": 826176.0,
+    "prefix_hit_pct": 78.9642884809048,
+    "cold_start_hits": 0
+  },
+  {
+    "policy": "wall_clock_lease_1500ms",
+    "requests": 256,
+    "elapsed_ms": 152724.88291599994,
+    "ttft_ms": {
+      "mean": 654.5417688320381,
+      "p50": 539.0807954999564,
+      "p95": 1491.4545067499912,
+      "p99": 1933.8759481499642
+    },
+    "e2e_ms": {
+      "mean": 5166.942471085944,
+      "p50": 5002.578966500041,
+      "p95": 7749.605819249979,
+      "p99": 8595.896874199974
+    },
+    "makespan_ms": {
+      "mean": 36895.336739729166,
+      "p50": 28846.141463000036,
+      "p95": 81008.55722204989,
+      "p99": 94485.48356387003
+    },
+    "worker_counts": [
+      125,
+      131
+    ],
+    "before": [
+      {
+        "vllm:prefix_cache_queries_total": 1056864.0,
+        "vllm:prefix_cache_hits_total": 679472.0
+      },
+      {
+        "vllm:prefix_cache_queries_total": 779456.0,
+        "vllm:prefix_cache_hits_total": 457648.0
+      }
+    ],
+    "after": [
+      {
+        "vllm:prefix_cache_queries_total": 1457312.0,
+        "vllm:prefix_cache_hits_total": 931072.0
+      },
+      {
+        "vllm:prefix_cache_queries_total": 1205184.0,
+        "vllm:prefix_cache_hits_total": 743552.0
+      }
+    ],
+    "cache_init": "reset",
+    "true_kv_capacity_tokens": [
+      39760,
+      39760
+    ],
+    "prefix_hits": 537504.0,
+    "prefix_queries": 826176.0,
+    "prefix_hit_pct": 65.05926098071113,
+    "cold_start_hits": 0
+  },
+  {
+    "policy": "fluxlease",
+    "requests": 256,
+    "elapsed_ms": 147662.694687,
+    "ttft_ms": {
+      "mean": 525.9811775273441,
+      "p50": 264.1858275000013,
+      "p95": 1331.4968622499928,
+      "p99": 1794.6708343999621
+    },
+    "e2e_ms": {
+      "mean": 4581.845785046872,
+      "p50": 4156.474081000004,
+      "p95": 7345.429704250048,
+      "p99": 8030.993953650089
+    },
+    "makespan_ms": {
+      "mean": 33774.891327,
+      "p50": 26379.952322500005,
+      "p95": 76177.88889854998,
+      "p99": 88998.95022466003
+    },
+    "worker_counts": [
+      126,
+      130
+    ],
+    "C_hat": [
+      42153.06504160413,
+      64116.031679301836
+    ],
+    "updates": [
+      79,
+      95
+    ],
+    "skipped": [
+      15,
+      3
+    ],
+    "censored": [
+      1,
+      0
+    ],
+    "models": [
+      {
+        "coefs": [
+          39.37576745457419,
+          296.0173784380496,
+          17.165827295752308
+        ],
+        "sigma": 156.58060828994127,
+        "samples": 13
+      },
+      {
+        "coefs": [
+          55.11542246236109,
+          291.2236421140412,
+          10.347159133857588
+        ],
+        "sigma": 152.62104207177583,
+        "samples": 11
+      }
+    ],
+    "final_error_pct": [
+      6.018775255543596,
+      61.25762494794225
+    ],
+    "capacity_mae_pct": 28.976765660333115,
+    "detector": {
+      "same_worker": 193,
+      "usable": 174,
+      "true_positive": 170,
+      "predicted_hits": 172,
+      "actual_hits": 171,
+      "precision": 0.9883720930232558,
+      "recall": 0.9941520467836257
+    },
+    "before": [
+      {
+        "vllm:prefix_cache_queries_total": 1458848.0,
+        "vllm:prefix_cache_hits_total": 931568.0
+      },
+      {
+        "vllm:prefix_cache_queries_total": 1206720.0,
+        "vllm:prefix_cache_hits_total": 744048.0
+      }
+    ],
+    "after": [
+      {
+        "vllm:prefix_cache_queries_total": 1892160.0,
+        "vllm:prefix_cache_hits_total": 1253456.0
+      },
+      {
+        "vllm:prefix_cache_queries_total": 1628384.0,
+        "vllm:prefix_cache_hits_total": 1057792.0
+      }
+    ],
+    "cache_init": "reset",
+    "true_kv_capacity_tokens": [
+      39760,
+      39760
+    ],
+    "prefix_hits": 635632.0,
+    "prefix_queries": 854976.0,
+    "prefix_hit_pct": 74.34501085410585,
+    "cold_start_hits": 0
+  }
+]
